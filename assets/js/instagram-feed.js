@@ -7,6 +7,13 @@ window.JW_INSTAGRAM = {
   "handle": "jwmagic_",
   "posts": [
     {
+      "url": "https://www.instagram.com/reel/DgTCj-uBxvH/",
+      "image": "assets/img/instagram/DgTCj-uBxvH.jpg",
+      "type": "video",
+      "caption": "What an unforgettable night showcasing local Asian talent at a fundraiser hosted by my dear friend, @NathanIpYEG! ✨",
+      "date": "2026-11-28"
+    },
+    {
       "url": "https://www.instagram.com/reel/DgF3nUrxPLS/",
       "image": "assets/img/instagram/DgF3nUrxPLS.jpg",
       "type": "video",
@@ -40,13 +47,6 @@ window.JW_INSTAGRAM = {
       "type": "video",
       "caption": "From classrooms to boardrooms",
       "date": "2026-11-07"
-    },
-    {
-      "url": "https://www.instagram.com/reel/DfQw6Awtbwh/",
-      "image": "assets/img/instagram/DfQw6Awtbwh.jpg",
-      "type": "video",
-      "caption": "Thank you once again to @centralsocialhall and @sparrowcowork for having me be a part of their respective parties!",
-      "date": "2026-11-03"
     }
   ]
 };
