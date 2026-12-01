@@ -74,7 +74,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .top .crumb{margin-right:auto;min-width:0;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top .crumb strong{color:var(--ink)}
 .top .mini-mark{display:none;font-weight:800;font-size:20px;color:var(--brand);letter-spacing:-.02em}
-.view{padding:28px 32px 56px;max-width:1220px;width:100%}
+.view{padding:28px 32px 120px;max-width:1220px;width:100%}
 
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:9px 15px;font-weight:600;font-size:14.5px;cursor:pointer;white-space:nowrap;text-decoration:none;color:var(--ink)}
@@ -331,6 +331,175 @@ tr:last-child td{border-bottom:0}
 @keyframes rise{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+
+/* Billing sub-pages: tabs, forms, practice setup, patients */
+a.tab{text-decoration:none;display:inline-flex;align-items:center}
+.t-short{display:none}
+@media (max-width:780px){.t-short{display:inline}}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.fgrid .w{grid-column:1/-1}
+.fhead{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green-ink);margin-top:6px;padding-top:14px;border-top:1px solid var(--line)}
+.fchk{align-self:end;padding:9px 0;font-size:14.5px}
+.field small.hint{font-weight:400}
+.req{color:var(--bad);font-style:normal;font-weight:800}
+.field > span.affix{font-weight:400;font-size:inherit;position:relative;display:block}
+.affix.money::before{content:"$";position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.affix.money .input{padding-left:26px}
+.affix.pct::after{content:"%";position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.affix.pct .input{padding-right:30px}
+.saved{font-size:13px;color:var(--muted);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.saved svg{width:15px;height:15px}
+.saved.on{color:var(--good);font-weight:600}
+.setup{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px;align-items:start}
+.setup-nav{display:flex;flex-direction:column;gap:4px;position:sticky;top:84px}
+.snav{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14.5px}
+.snav:hover{background:var(--surface-2)}
+.snav[aria-current="page"]{background:var(--surface);box-shadow:0 0 0 1px var(--line),var(--shadow)}
+.snav svg{width:18px;height:18px;color:var(--green-ink);flex:none}
+.snav .pct{margin-left:auto;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.snav .pct.done{color:var(--good)}
+.prog{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--lime);border-radius:99px}
+.overall{min-width:220px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.list-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 6px;flex-wrap:wrap}
+.list-h h3{font-size:16px}
+td.wrap{white-space:normal;min-width:200px}
+.pt-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.pt-side{position:sticky;top:84px;display:flex;flex-direction:column;gap:16px}
+.meter{display:flex;flex-direction:column;gap:5px;font-size:14px;margin-top:6px}
+.meter .row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.kv2{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;margin:0}
+.kv2 dt{color:var(--muted)}
+.kv2 dd{margin:0;font-weight:600;text-align:right}
+.est{background:var(--surface-2);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.est .big{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.checklist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.checklist li{display:flex;gap:9px;align-items:flex-start}
+.checklist li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;margin-top:7px;background:var(--warn)}
+.checklist li.bad::before{background:var(--bad)}
+.checklist li.info::before{background:var(--brand)}
+.doc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.doc-row{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.doc-row .body{min-width:0;font-size:14px}
+.doc-row .meta{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+.doc-ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--surface-2);color:var(--muted);flex:none}
+.doc-ic.ok{background:var(--good-soft);color:var(--good)}
+.doc-ic svg{width:17px;height:17px}
+.upload{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.upload select.input{flex:1 1 200px;width:auto}
+.upload input[type=file]{flex:2 1 220px;width:auto;padding:7px 10px}
+.link-btn{border:0;background:none;color:var(--link);cursor:pointer;padding:0;font-size:12.5px;text-decoration:underline}
+.conn{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--surface-2);border-radius:12px;padding:12px 14px;margin-top:18px}
+.conn .body{flex:1 1 220px;font-size:14px}
+.spin{width:15px;height:15px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .8s linear infinite;display:inline-block;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.back-link{display:inline-flex;align-items:center;gap:6px;font-weight:600;text-decoration:none;font-size:14px;margin-bottom:8px}
+.back-link svg{width:16px;height:16px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.duo .card-b{display:flex;flex-direction:column;gap:12px}
+
+/* Billing agents */
+.agents-map{padding:26px 18px 22px;display:flex;flex-direction:column;align-items:center;gap:20px}
+.hub-pill{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:9px 18px;font-weight:700;box-shadow:var(--shadow);font-size:16px}
+.hub-pill i{width:12px;height:12px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px var(--lime-soft);animation:breathe 2.4s ease-in-out infinite}
+.hub-pill small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+@keyframes breathe{50%{box-shadow:0 0 0 8px var(--lime-soft)}}
+.paths{display:grid;grid-template-columns:3fr 4fr;gap:8px;width:100%}
+.paths span{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:center;border-bottom:2px solid var(--line);padding-bottom:6px}
+.agent-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;width:100%;position:relative}
+.agent-row::before{content:"";position:absolute;left:7%;right:7%;top:24px;border-top:2px dashed var(--line)}
+.agent{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;position:relative;z-index:1;min-width:0}
+.orb{--c:#888;position:relative;width:48px;height:48px;border-radius:50%;background:var(--c);display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;box-shadow:0 0 0 4px var(--surface);flex:none}
+.orb.sm{width:32px;height:32px;font-size:13px;box-shadow:none}
+.agent.work .orb::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid var(--c);animation:ring 1.1s ease-out infinite}
+@keyframes ring{from{transform:scale(.92);opacity:.9}to{transform:scale(1.4);opacity:0}}
+.orb .badge{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;border:2px solid var(--surface)}
+.badge.ok{background:var(--lime);color:#1d165b}
+.badge.warn{background:#e8a33a;color:#1d165b}
+.badge.fail{background:var(--bad);color:#fff}
+.agent b{font-size:14.5px;margin-top:4px}
+.agent .no{font-size:12px;color:var(--muted)}
+.agent .role{font-size:12.5px;color:var(--muted);line-height:1.3}
+.agent.dim{opacity:.5}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;font-size:15px;width:100%}
+.story .all{grid-column:1/-1;text-align:center;font-size:14px;color:var(--muted)}
+.an{font-weight:700;white-space:nowrap}
+.an::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:5px;vertical-align:1px}
+.slog{display:flex;gap:12px;padding:12px 0;align-items:flex-start}
+.slog + .slog{border-top:1px solid var(--line)}
+.slog .body{flex:1;min-width:0}
+.slog .head{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.slog ul{margin:4px 0 0;padding-left:18px;font-size:14px;color:var(--muted)}
+.slog ul.fixes li{color:var(--bad)}
+.result{border-radius:14px;padding:14px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.result > div{flex:1 1 260px;min-width:0}
+.result.ok{background:var(--good-soft)}
+.result.warn{background:var(--warn-soft)}
+.result.fail{background:var(--bad-soft)}
+.result h4{font-size:16px;margin-bottom:2px}
+.result ul{margin:4px 0 0;padding-left:18px;font-size:14px}
+.letter{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;min-height:340px;line-height:1.5}
+.superbill{display:flex;flex-direction:column;gap:12px;font-size:14px}
+.superbill h3{font-size:18px}
+
+/* Ask Phoenix: the floating main agent */
+.bot{position:fixed;left:0;top:0;z-index:70;width:60px;height:60px;border-radius:50%;border:0;padding:0;background:var(--indigo);color:#fff;display:grid;place-items:center;cursor:grab;box-shadow:0 8px 24px rgba(29,22,91,.35),0 0 0 4px rgba(132,194,30,.45);touch-action:none;user-select:none;-webkit-user-select:none}
+.bot svg{width:28px;height:28px;pointer-events:none}
+.bot.dragging{cursor:grabbing;transform:scale(1.07)}
+.bot.snap{transition:left .25s ease,top .25s ease}
+.bot .dot{position:absolute;top:3px;right:3px;min-width:16px;height:16px;border-radius:99px;background:var(--lime);border:2px solid var(--indigo);color:#1d165b;font-size:10px;font-weight:800;line-height:12px;padding:0 3px;text-align:center}
+.bot .dot:empty{width:16px}
+.bot.busy .dot{animation:breathe2 1.2s ease-in-out infinite}
+@keyframes breathe2{50%{transform:scale(1.35)}}
+.bot-panel{position:fixed;left:16px;top:16px;z-index:75;width:min(390px,calc(100vw - 32px));height:min(590px,calc(100vh - 32px));background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 60px rgba(17,14,43,.3);display:flex;flex-direction:column;overflow:hidden}
+.bot-h{background:var(--indigo);color:#fff;padding:13px 14px 13px 16px;display:flex;gap:12px;align-items:center}
+.bot-h .bot-av{width:36px;height:36px;border-radius:50%;background:var(--lime);color:#1d165b;display:grid;place-items:center;flex:none}
+.bot-h .bot-av svg{width:20px;height:20px}
+.bot-h .who{flex:1;min-width:0;line-height:1.3}
+.bot-h b{display:block;font-size:15.5px}
+.bot-h small{color:#d9d6f2;font-size:12.5px}
+.bot-h .icon-btn{background:rgba(255,255,255,.1);border-color:transparent;color:#fff;width:36px;height:36px}
+.bot-h .icon-btn:hover{background:rgba(255,255,255,.2)}
+.bot-log{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.bm{max-width:90%;padding:10px 13px;border-radius:16px 16px 16px 6px;background:var(--surface);border:1px solid var(--line);font-size:14.5px;overflow-wrap:anywhere}
+.bm.me{align-self:flex-end;background:var(--brand);color:var(--on-brand);border-color:var(--brand);border-radius:16px 16px 6px 16px}
+.bm.note{align-self:center;background:transparent;border:0;font-size:12.5px;color:var(--muted);text-align:center;padding:2px}
+.bm p + p{margin-top:7px}
+.bm ul,.bm ol{margin:6px 0 0;padding-left:18px}
+.bm li + li{margin-top:3px}
+.bm .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.bot-chips{display:flex;gap:6px;overflow-x:auto;padding:10px 12px 2px;background:var(--surface);border-top:1px solid var(--line);scrollbar-width:thin}
+.bot-chips .chip{white-space:nowrap;flex:none}
+.bot-form{display:flex;gap:8px;padding:8px 12px 6px;background:var(--surface)}
+.bot-form .input{padding:9px 12px}
+.bot-foot{font-size:11.5px;color:var(--muted);padding:0 14px 10px;background:var(--surface)}
+@media print{
+  body *{visibility:hidden!important}
+  .printable,.printable *{visibility:visible!important}
+  .printable{position:absolute;left:0;top:0;width:100%}
+  .no-print{display:none!important}
+}
+@media (max-width:1060px){
+  .pt-layout{grid-template-columns:minmax(0,1fr)}
+  .pt-side{position:static;order:-1}
+}
+@media (max-width:780px){
+  .setup{grid-template-columns:minmax(0,1fr)}
+  .setup-nav{flex-direction:row;overflow-x:auto;position:static;padding-bottom:4px}
+  .snav{white-space:nowrap;flex:none;background:var(--surface);border:1px solid var(--line)}
+  .fgrid,.duo,.story{grid-template-columns:minmax(0,1fr)}
+  .paths{display:none}
+  .hub-pill small{display:none}
+  .t-long{display:none}
+  .agent-row{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .agent-row::before{display:none}
+  .toasts{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:560px){
+  .bot-panel{left:8px!important;right:8px;top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:auto;height:min(80vh,640px)}
+  .bot[aria-expanded="true"]{display:none}
+}
+
 @media (max-width:1060px){
   .cols,.billing-top{grid-template-columns:minmax(0,1fr)}
   .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -387,11 +556,13 @@ tr:last-child td{border-bottom:0}
 </div>
 <div id="modalRoot"></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
+<button class="bot" id="bot" type="button" aria-expanded="false" aria-controls="botPanel" aria-label="Ask Phoenix. Click to open, drag or use arrow keys to move."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.5 7.2L4 20.5l1.3-4.4A8 8 0 1 1 20 12z"/><path d="M12 7.5l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z" fill="currentColor"/></svg><span class="dot" id="botDot"></span></button>
+<section class="bot-panel" id="botPanel" role="dialog" aria-label="Ask Phoenix" hidden></section>
 
 <script>
 (function(){
 "use strict";
-const KEY="phoenix-practice-hub-v3";
+const KEY="phoenix-practice-hub-v4";
 const MIN=60000,HR=60*MIN,DAY=24*HR;
 const SPECIALTIES=["Behavioral Health","Cardiology","Chiropractic","Dermatology","Endocrinology","Family Medicine","Gastroenterology","Internal Medicine","Neurology","Orthopedic Surgery","Pain Management","Pediatrics","Physical Therapy","Podiatry","Urgent Care"];
 const PAYERS=["Aetna","AHCCCS","Blue Cross Blue Shield of AZ","Cigna","Humana","Medicare","TRICARE West","UnitedHealthcare"];
@@ -421,7 +592,10 @@ const I={
   mail:svg('<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/>'),
   screen:svg('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'),
   chart:svg('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
-  doc:svg('<path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>')
+  doc:svg('<path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>'),
+  check:svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>',2.2),
+  upload:svg('<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>'),
+  spark:svg('<path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>')
 };
 
 /* ---------- Sample network (times are relative to "now" so the demo always looks current) ---------- */
@@ -478,14 +652,14 @@ function seed(){
     {ts:t(6*DAY),who:"d11",text:"<b>Dr. Omar Haddad</b> joined from Saguaro Diabetes & Endocrine, Surprise"},
     {ts:t(8*DAY),who:"d1",text:"<b>Dr. Ruiz</b> thanked <b>Dr. Patel</b> for seeing a patient"}
   ];
-  return {v:3,me:"d1",sim:true,seq:2045,doctors,threads,referrals,activity,fixed:{},reminded:{}};
+  return {v:4,me:"d1",sim:true,seq:2045,doctors,threads,referrals,activity,fixed:{},reminded:{},practices:{},patients:{},ag:{}};
 }
 function isoDay(ms){const d=new Date(ms);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 
 let S=load()||seed();
-function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.v===3)return o;}}catch(e){}return null;}
+function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.v===4)return o;}}catch(e){}return null;}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
-const ui={thread:null,refTab:"inbound",refFilter:"all",q:"",spec:"",city:"",pay:"",openOnly:false,tq:"",pop:null,typing:{}};
+const ui={thread:null,refTab:"inbound",refFilter:"all",q:"",spec:"",city:"",pay:"",openOnly:false,tq:"",pop:null,typing:{},pq:"",pf:"all",est:150,checking:{},testing:false,agP:null};
 
 /* ---------- Helpers ---------- */
 const $=(s)=>document.querySelector(s);
@@ -515,7 +689,8 @@ const outbound=()=>S.referrals.filter(r=>r.from===S.me);
 function threadWith(id,create){let t=S.threads.find(x=>x.members.length===2&&x.members.includes(S.me)&&x.members.includes(id));if(!t&&create){t={id:"t"+Date.now()+Math.floor(Math.random()*999),members:[S.me,id],read:{},messages:[]};S.threads.push(t);}return t;}
 function addActivity(text){S.activity.unshift({ts:Date.now(),text});S.activity=S.activity.slice(0,50);}
 function toast(html){const el=document.createElement("div");el.className="toast";el.innerHTML=html;$("#toasts").appendChild(el);setTimeout(()=>el.remove(),4500);}
-function route(){const h=(location.hash||"").slice(1);return["home","billing","referrals","messages","network"].includes(h)?h:"home";}
+function route(){const h=(location.hash||"").slice(1).split("/")[0];return["home","billing","referrals","messages","network"].includes(h)?h:"home";}
+function bgRender(){if(document.querySelector("form[data-autosave],form[data-form=newpt],form[data-form=doc] input[type=file]")&&!AG.running){renderChrome();return;}render();}
 function list(arr){return arr.length<=1?arr.join(""):arr.slice(0,-1).join(", ")+" and "+arr[arr.length-1];}
 
 /* ---------- Sample billing figures, generated per doctor so every account has believable numbers ---------- */
@@ -539,11 +714,776 @@ function billing(d){
     {payer:"Blue Cross Blue Shield of AZ",carc:"CO-16",carcText:"Claim is missing information",cpt:"99204",cptText:"New patient office visit",icd:"M54.50",problem:"The referring provider's NPI (box 17b) is missing. If this patient came through the hub we fill it in automatically.",ask:"Referring provider name or NPI",ph:"e.g. Dr. Ruiz, NPI 1000000000"},
     {payer:"UnitedHealthcare",carc:"CO-27",carcText:"Coverage ended before the visit",cpt:"99214",cptText:"Office visit, established patient",icd:"E11.9",problem:"The patient's plan ended Sep 30. We need their new insurance so we can bill the right payer.",ask:"New insurance and member ID",ph:"e.g. Cigna, member ID 000000000"},
     {payer:"Medicare",carc:"CO-11",carcText:"Diagnosis doesn't match the service",cpt:"99215",cptText:"Office visit, high complexity",icd:"Z00.00",problem:"Diagnosis Z00.00 (routine exam) doesn't support a 99215. A short note from you lets our coder pick the right diagnosis.",ask:"Note for our coder",ph:"What made this visit more involved?"}
-  ].slice(0,2+Math.floor(r()*3)).map((x,i)=>Object.assign({id:d.id+"-c"+i,claimNo:"CLM-"+String(48210+i*317+Math.floor(r()*90)),patient:pts[i],dos:day(5+i*4),resubmitBy:day(5+i*4-90),amount:[184,312,96,248][i]},x));
+  ].slice(0,2+Math.floor(r()*3)).map((x,i)=>Object.assign({id:d.id+"-c"+i,dosIso:isoDay(Date.now()-(5+i*4)*DAY),claimNo:"CLM-"+String(48210+i*317+Math.floor(r()*90)),patient:pts[i],dos:day(5+i*4),resubmitBy:day(5+i*4-90),amount:[184,312,96,248][i]},x));
   const payments=[0,1,2,3,4,5].map(i=>{const p=d.payers.length?d.payers[i%d.payers.length]:PAYERS[i];return {payer:p,claims:3+Math.floor(r()*22),amount:Math.round((900+r()*7200)/5)*5,date:day(i),trace:"EFT ••"+String(1000+Math.floor(r()*9000))};});
   return {cash:false,months,cur,prevSame,claims,clean,ar,waiting,issues,payments};
 }
 function openIssues(b){return b.cash?b.balances.filter(x=>!S.reminded[x.id]):b.issues.filter(x=>!S.fixed[x.id]);}
+
+/* ---------- Practice setup, patient records and documents ---------- */
+const F=(k,l,t,x)=>Object.assign({k,l,t:t||"text"},x||{});
+const n0=(v)=>Number(v)||0;
+const filled=(v)=>v!==""&&v!=null&&v!==false;
+const payerKey=(p)=>"enr_"+String(p).replace(/\W/g,"");
+const CLEARINGHOUSES=["Availity","Waystar","Office Ally","Optum (Change Healthcare)","TriZetto","Claim.MD","Other"];
+const PLAN_TYPES=["PPO","HMO","EPO","POS","High-deductible (HSA)","Original Medicare (Part B)","Medicare Advantage","AHCCCS health plan","TRICARE Prime","TRICARE Select","Workers' comp","Auto (MedPay or liability)","Other"];
+const ENROLL=["In network","Pending","Out of network","Not applied"];
+const TAXONOMY={"Chiropractic":"111N00000X","Family Medicine":"207Q00000X","Internal Medicine":"207R00000X","Orthopedic Surgery":"207X00000X","Pain Management":"208VP0014X","Podiatry":"213E00000X","Physical Therapy":"225100000X","Neurology":"2084N0400X","Behavioral Health":"103T00000X","Endocrinology":"207RE0101X","Pediatrics":"208000000X","Cardiology":"207RC0000X","Dermatology":"207N00000X","Gastroenterology":"207RG0100X","Urgent Care":"261QU0200X"};
+const PRACTICE_DOCS=[{k:"w9",l:"W-9"},{k:"einl",l:"IRS EIN letter (CP-575 or 147C)"},{k:"bank",l:"Voided check or bank letter (for EFT)"},{k:"license",l:"Provider licenses"},{k:"malpractice",l:"Malpractice insurance certificate"},{k:"baa",l:"Signed Phoenix BAA"},{k:"fees",l:"Fee schedule"},{k:"medicare",l:"Medicare enrollment (CMS-855 or PECOS)",opt:1},{k:"contracts",l:"Payer contracts",opt:1},{k:"clia",l:"CLIA certificate (only if you run lab tests)",opt:1},{k:"other",l:"Something else",opt:1}];
+const PATIENT_DOCS=[{k:"cardF",l:"Insurance card, front"},{k:"cardB",l:"Insurance card, back"},{k:"photo",l:"Photo ID"},{k:"intake",l:"Signed intake and consent forms"},{k:"referral",l:"Referral"},{k:"auth",l:"Prior authorization letter"},{k:"records",l:"Medical records or visit notes"},{k:"abn",l:"Signed ABN"},{k:"gfe",l:"Good Faith Estimate"},{k:"other",l:"Something else"}];
+
+const SETUP=[
+  {id:"practice",title:"Practice details",ic:"bill",intro:"The basics every claim needs: who you are, where you see patients and how you’re set up with Medicare.",fields:[
+    F("legalName","Legal business name","text",{req:1,ph:"As it appears on your W-9"}),
+    F("dba","Practice name patients see","text",{req:1}),
+    F("groupNpi","Group NPI (Type 2)","text",{req:1,ph:"10 digits",hint:"Goes in box 33a as the billing provider"}),
+    F("ein","Tax ID (EIN)","text",{req:1,ph:"00-0000000"}),
+    F("taxonomy","Taxonomy code","text",{req:1,ph:"e.g. 111N00000X"}),
+    F("pos","Usual place of service","sel",{req:1,o:["11 · Office","02 · Telehealth (not in patient’s home)","10 · Telehealth in patient’s home","12 · Home","22 · Outpatient hospital"]}),
+    F("address","Service address","text",{req:1,w:1}),
+    F("payTo","Pay-to address","text",{w:1,hint:"Leave blank if it’s the same as the service address"}),
+    F("phone","Office phone","tel"),F("fax","Fax","tel"),
+    F("ehr","EHR or practice management system","text",{ph:"e.g. ChiroTouch, athenaOne"}),
+    F("hours","Office hours","text",{ph:"Mon–Fri 8–5 MST"}),
+    F("medicare","Medicare enrollment","sel",{req:1,o:["Participating","Non-participating","Opted out","Not enrolled"],hint:"Chiropractors can’t opt out of Medicare"}),
+    F("selfPay","Do you see self-pay patients?","sel",{o:["Yes, with Good Faith Estimates","No"]})]},
+  {id:"providers",title:"Providers and credentials",ic:"id",intro:"Everyone who sees patients and bills under your practice, with the licenses and IDs payers ask for.",list:"providers"},
+  {id:"clearinghouse",title:"Clearinghouse and EDI",ic:"screen",intro:"How claims travel from Phoenix to payers, and how payments come back.",fields:[
+    F("name","Clearinghouse","sel",{req:1,o:CLEARINGHOUSES}),
+    F("submitterId","Submitter or account ID","text",{req:1}),
+    F("_h1","Transactions turned on","head"),
+    F("tx837","837P professional claims","chk"),F("tx270","270/271 eligibility checks","chk"),
+    F("tx276","276/277 claim status","chk"),F("tx835","835 electronic remittance (ERA)","chk"),
+    F("tx999","999 and 277CA acknowledgments","chk"),
+    F("_h2","Payment enrollment","head"),
+    F("eraEnrolled","ERA enrollment","sel",{req:1,o:["All payers","Some payers","Not started"]}),
+    F("eftEnrolled","EFT (direct deposit) enrollment","sel",{req:1,o:["All payers","Some payers","Not started"],hint:"Many payers enroll through CAQH EnrollHub"}),
+    F("eftBank","EFT bank account (last 4 digits)","text",{ph:"••1234"}),
+    F("notes","Notes","area",{w:1})]},
+  {id:"payers",title:"Payer rules",ic:"doc",intro:"Deadlines and quirks for each insurer, so nothing gets denied on a technicality.",list:"payerRules",note:"The starting values are typical examples. Check each one against your payer contracts and manuals."},
+  {id:"denials",title:"Denial workflow",ic:"alert",intro:"What happens when a payer says no: who works it, how fast, and when you hear about it.",fields:[
+    F("notify","Tell me about denials","sel",{req:1,o:["Only when you need something from me","Every denial","Weekly summary"]}),
+    F("escalate","Escalate to me if not fixed after (days)","num"),
+    F("autoAppeal","Phoenix can file first-level appeals without asking me","chk",{w:1}),
+    F("agents","Billing agents can draft appeals for Phoenix to review","chk",{w:1})],list:"denialRules"},
+  {id:"payments",title:"Payment workflow",ic:"phone",intro:"How insurance payments get posted, and how patients are asked to pay their share.",fields:[
+    F("autoPost","Post ERA payments automatically","chk",{w:1}),
+    F("variance","Flag underpayments of more than","pct",{hint:"Compared with your contracted rate"}),
+    F("cycle","Patient statements go out","sel",{req:1,o:["Every 30 days","Every 21 days","Every 14 days"]}),
+    F("statements","Statements before a final notice","num"),
+    F("plans","Payment plans","sel",{o:["Allowed","Allowed with my approval","Not offered"]}),
+    F("planMin","Smallest monthly payment","money"),
+    F("smallBal","Write off balances under","money"),
+    F("collections","Send to a collection agency","sel",{o:["Never","After 90 days, with my approval","After 120 days, with my approval"]}),
+    F("refunds","Refund credit balances within","sel",{req:1,o:["30 days","60 days"],hint:"Medicare and AHCCCS overpayments must be returned within 60 days of finding them"}),
+    F("feeSchedule","Fee schedule last updated","date"),
+    F("textToPay","Text-to-pay links","chk"),F("cardOnFile","Card on file","chk")]},
+  {id:"hipaa",title:"HIPAA and BAAs",ic:"shield",intro:"Business associate agreements and the safeguards HIPAA expects from every practice.",fields:[
+    F("phoenixBaa","BAA with Phoenix","sel",{req:1,o:["Signed","Sent for signature","Not started"]}),
+    F("baaDate","Signed on","date"),F("baaSigner","Signed by"),
+    F("privacyOfficer","Privacy officer","text",{req:1}),
+    F("securityOfficer","Security officer","text",{req:1,hint:"Can be the same person in a small practice"}),
+    F("riskAssess","Last security risk assessment","date",{req:1,hint:"Do one at least once a year"}),
+    F("training","Last staff HIPAA training","date",{req:1}),
+    F("breach","Breach response contact"),
+    F("npp","Notice of Privacy Practices is posted in the office and online","chk",{w:1}),
+    F("mfa","Staff use two-step sign-in for email and the EHR","chk",{w:1}),
+    F("encrypt","Laptops and phones with patient information are encrypted","chk",{w:1})],list:"vendors"},
+  {id:"documents",title:"Documents",ic:"upload",intro:"Paperwork payers and Phoenix need on file. Upload once and it’s here when a payer asks.",docs:PRACTICE_DOCS}
+];
+const LISTS={
+  providers:{one:"provider",plural:"Providers",cols:[["name","Provider"],["npi","NPI"],["license","License"],["status","Status"]],fields:[
+    F("name","Full name","text",{req:1}),F("cred","Credentials","text",{ph:"DC, MD, DO, NP, PT…"}),
+    F("npi","Individual NPI (Type 1)","text",{req:1,ph:"10 digits",hint:"Goes in box 24J as the rendering provider"}),F("taxonomy","Taxonomy code"),
+    F("license","Arizona license number","text",{req:1}),F("licenseExp","License expires","date",{req:1}),
+    F("dea","DEA number (if prescribing)"),F("deaExp","DEA expires","date"),
+    F("board","Board certification","text",{w:1}),
+    F("caqh","CAQH ProView ID"),F("caqhAttest","Last CAQH attestation","date",{hint:"Re-attest every 120 days"}),
+    F("ptan","Medicare PTAN"),F("pecos","Medicare revalidation due","date"),
+    F("ahcccs","AHCCCS provider ID"),F("malpractice","Malpractice carrier"),
+    F("malExp","Malpractice expires","date",{req:1}),
+    F("_h","Payer enrollment","head"),
+    ...PAYERS.map(p=>F(payerKey(p),payerName(p),"sel",{o:ENROLL}))]},
+  payerRules:{one:"payer",plural:"Payers",cols:[["payer","Payer"],["payerId","Payer ID"],["timely","Timely filing"],["appeal","Appeal within"],["auth","Prior auth"]],fields:[
+    F("payer","Payer","text",{req:1}),F("payerId","EDI payer ID"),
+    F("timely","Timely filing (days from visit)","num"),F("corrected","Corrected claims (days)","num"),
+    F("appeal","Appeal deadline (days from denial)","num"),F("portal","Provider portal"),
+    F("auth","Prior auth needed for","text",{w:1}),F("limits","Visit limits","text",{w:1}),
+    F("modifiers","Coding and modifier notes","area",{w:1})]},
+  denialRules:{one:"rule",plural:"Denial codes and who works them",cols:[["code","Code"],["meaning","Meaning"],["owner","Who handles it"],["days","Worked within"]],fields:[
+    F("code","CARC code","text",{req:1,ph:"e.g. CO-197"}),F("owner","Who handles it","sel",{o:["Phoenix","Practice","Phoenix + practice"]}),
+    F("meaning","What it means","text",{req:1,w:1}),F("days","Work it within (days)","num"),
+    F("action","What happens","area",{w:1})]},
+  vendors:{one:"vendor",plural:"Vendors who handle patient information",cols:[["vendor","Vendor"],["use","What they do"],["baa","BAA"]],fields:[
+    F("vendor","Vendor","text",{req:1}),F("use","What they do"),
+    F("baa","BAA status","sel",{o:["Signed","Requested","Missing","Not needed"]}),F("baaDate","Signed on","date")]}
+};
+const PT=[
+  {id:"demo",title:"Patient",fields:[
+    F("first","First name","text",{req:1}),F("last","Last name","text",{req:1}),
+    F("dob","Date of birth","date",{req:1}),F("sex","Sex","sel",{req:1,o:["F","M","X"]}),
+    F("phone","Mobile phone","tel"),F("email","Email","email"),
+    F("address","Home address","text",{w:1,hint:"Claims need the patient’s address (box 5)"}),
+    F("language","Preferred language","sel",{o:["English","Spanish","Vietnamese","Arabic","Other"]}),
+    F("guarantor","Who pays the bill","sel",{o:["Patient","Parent or guardian","Spouse","Other"]}),
+    F("guarantorName","Responsible party name","text",{hint:"Only if it isn’t the patient"})]},
+  {id:"ins1",title:"Primary insurance",fields:[
+    F("payer","Insurance company","sel",{req:1,o:["Self-pay",...PAYERS,"Other"]}),
+    F("plan","Plan name","text",{ph:"From the insurance card"}),
+    F("planType","Plan type","sel",{o:PLAN_TYPES}),
+    F("memberId","Member ID","text"),F("group","Group number"),
+    F("subscriber","Policyholder name"),F("rel","Patient is the policyholder’s","sel",{o:["Self","Spouse","Child","Other"]}),
+    F("subDob","Policyholder date of birth","date"),
+    F("effective","Coverage start","date"),F("term","Coverage end","date")]},
+  {id:"ins2",title:"Secondary insurance",fields:[
+    F("payer","Insurance company","sel",{o:["None",...PAYERS,"Other"]}),F("memberId","Member ID"),
+    F("group","Group number"),F("subscriber","Policyholder name"),
+    F("cob","Who pays first","sel",{o:["Not confirmed","Primary confirmed (COB on file)","Medicare is secondary (MSP)"],w:1}),
+    F("msp","Medicare Secondary Payer questionnaire done","chk",{w:1})]},
+  {id:"elig",title:"Verified insurance and benefits",fields:[
+    F("status","Coverage status","sel",{o:["Not checked","Active","Inactive","Needs review"]}),
+    F("verifiedOn","Verified on","date"),
+    F("method","How it was verified","sel",{o:["Clearinghouse (270/271)","Payer portal","Phone call"]}),
+    F("ref","Reference number"),
+    F("network","Your network status","sel",{o:["In network","Out of network","Unknown"]}),
+    F("copay","Co-pay per visit","money"),
+    F("ded","Deductible (individual)","money"),F("dedMet","Deductible met so far","money"),
+    F("oop","Out-of-pocket max","money"),F("oopMet","Out-of-pocket met so far","money"),
+    F("coins","Coinsurance","pct"),
+    F("visitLimit","Covered visits per year","num"),F("visitsUsed","Visits used so far","num"),
+    F("authReq","Prior authorization","sel",{o:["Not required","Required","Unknown"]}),
+    F("authNo","Authorization number"),F("authVisits","Visits authorized","num"),F("authExp","Authorization expires","date"),
+    F("refReq","Referral needed (HMO)","sel",{o:["No","Yes, on file","Yes, missing"]})]},
+  {id:"visit",title:"Visit and claim details",fields:[
+    F("referring","Referring provider","text",{ph:"Name and NPI (box 17)"}),
+    F("dx","Main diagnosis (ICD-10)","text",{ph:"e.g. M54.50"}),
+    F("onset","Injury or symptom start date","date"),
+    F("accident","Related to an accident?","sel",{o:["No","Auto accident","Work injury","Other accident"]}),
+    F("accDate","Accident date","date"),F("accState","Accident state","text",{ph:"AZ"}),
+    F("claimNo","Auto or workers’ comp claim number"),F("adjuster","Adjuster or attorney contact")]},
+  {id:"consent",title:"Signatures and consents",fields:[
+    F("aob","Assignment of benefits","chk"),F("sof","Signature on file (OK to bill insurance)","chk"),
+    F("npp","Got the Notice of Privacy Practices","chk"),F("financial","Financial policy signed","chk"),
+    F("abn","ABN signed (Medicare non-covered services)","chk"),F("gfe","Good Faith Estimate given (self-pay)","chk"),
+    F("sms","OK to text reminders and pay links","chk"),F("roi","Release of information on file","chk")]}
+];
+
+const PAYER_RULES=[
+  {payer:"Aetna",payerId:"60054",timely:90,corrected:180,appeal:180,portal:"Availity",auth:"Advanced imaging (MRI/CT), many injections and surgeries",limits:"Chiropractic and PT visit limits vary by plan",modifiers:"Use modifier 25 only for a separate, significant E/M on the same day as a procedure."},
+  {payer:"AHCCCS",payerId:"",timely:180,corrected:365,appeal:"",portal:"AHCCCS Online",auth:"Set by each AHCCCS health plan",limits:"Varies by health plan",modifiers:"Bill the member’s AHCCCS health plan, not AHCCCS itself, unless the member is fee-for-service."},
+  {payer:"Blue Cross Blue Shield of AZ",payerId:"53589",timely:180,corrected:180,appeal:"",portal:"Availity",auth:"Advanced imaging, some therapies and surgeries",limits:"Varies by plan",modifiers:""},
+  {payer:"Cigna",payerId:"62308",timely:90,corrected:180,appeal:180,portal:"Availity",auth:"Advanced imaging. Chiropractic and PT may need visit approval through a vendor",limits:"Varies by plan",modifiers:""},
+  {payer:"Humana",payerId:"61101",timely:180,corrected:180,appeal:"",portal:"Availity",auth:"Varies by plan. Check before the visit",limits:"Varies by plan",modifiers:""},
+  {payer:"Medicare",payerId:"03102",timely:365,corrected:365,appeal:120,portal:"Noridian Medicare Portal",auth:"Generally none for office visits",limits:"No yearly cap for active chiropractic treatment",modifiers:"Chiropractic: only 98940–98942 are covered, with the AT modifier for active treatment and a subluxation diagnosis (M99.01–M99.05) first. Other services from a chiropractor are excluded: add GY. Therapy services need GP, GO or GN."},
+  {payer:"TRICARE West",payerId:"",timely:365,corrected:365,appeal:90,portal:"TriWest provider portal",auth:"TRICARE Prime patients need a referral for specialty care",limits:"Chiropractic care is generally not covered outside military clinics",modifiers:""},
+  {payer:"UnitedHealthcare",payerId:"87726",timely:90,corrected:365,appeal:"",portal:"UnitedHealthcare Provider Portal",auth:"Advanced imaging, some injections and therapies (through Optum)",limits:"Varies by plan",modifiers:""}
+];
+const DENIAL_RULES=[
+  {code:"CO-16",meaning:"Claim is missing information",owner:"Phoenix",days:2,action:"Phoenix adds what’s missing and resubmits. You’re asked only if the answer is in your notes."},
+  {code:"CO-197",meaning:"Prior authorization missing",owner:"Phoenix + practice",days:3,action:"Phoenix asks the payer for a retro-authorization. If that’s refused, you send the auth number or visit notes for an appeal."},
+  {code:"CO-27",meaning:"Coverage ended before the visit",owner:"Phoenix + practice",days:5,action:"The front desk gets the patient’s new insurance. Phoenix bills the right payer."},
+  {code:"CO-11",meaning:"Diagnosis doesn’t support the service",owner:"Phoenix + practice",days:5,action:"Phoenix’s coder reviews the note. You add an addendum if needed."},
+  {code:"CO-29",meaning:"Filed after the payer’s deadline",owner:"Phoenix",days:5,action:"Phoenix appeals with proof of timely filing from clearinghouse reports. In network, the patient can’t be billed."},
+  {code:"CO-50",meaning:"Not medically necessary",owner:"Phoenix + practice",days:10,action:"Phoenix appeals with your notes and, if needed, a letter of medical necessity."},
+  {code:"CO-97",meaning:"Bundled into another service",owner:"Phoenix",days:5,action:"Phoenix checks NCCI edits and resubmits with the right modifier if the service really was separate."},
+  {code:"CO-18",meaning:"Duplicate claim",owner:"Phoenix",days:2,action:"Phoenix checks claim status (276/277) and closes it if the first claim is paying."},
+  {code:"CO-45",meaning:"Charge is above your contracted rate",owner:"Phoenix",days:0,action:"Written off as a contractual adjustment. Not a real denial."},
+  {code:"PR-1",meaning:"Deductible",owner:"Phoenix",days:0,action:"Moved to the patient’s balance. A statement and text-to-pay link go out."},
+  {code:"PR-2",meaning:"Coinsurance",owner:"Phoenix",days:0,action:"Moved to the patient’s balance."},
+  {code:"PR-3",meaning:"Co-pay",owner:"Practice",days:0,action:"Should be collected at check-in. If it wasn’t, it goes on the next statement."}
+];
+
+function mkDoc(cat,name,kb,daysAgo){return {id:"doc-"+cat+"-"+name.length+"-"+kb,cat,name,size:kb*1024,type:/\.pdf$/.test(name)?"application/pdf":"image/jpeg",ts:Date.now()-daysAgo*DAY};}
+function npiFrom(s){const r=rng("npi"+s);return "1"+String(Math.floor(r()*1e9)).padStart(9,"0");}
+function makePractice(d){
+  const cash=d.pay==="cash", now=Date.now(), day=(x)=>isoDay(now+x*DAY), r=rng("prac"+d.id), tax=TAXONOMY[d.specialty]||"", rx=/MD|DO|DPM/.test(d.cred||"");
+  const enr={};PAYERS.forEach(p=>{enr[payerKey(p)]=(d.payers||[]).includes(p)?"In network":cash&&p==="Blue Cross Blue Shield of AZ"?"Pending":"Not applied";});
+  const takesMedicare=(d.payers||[]).includes("Medicare");
+  const prov=Object.assign({name:d.first+" "+d.last,cred:d.cred||"",npi:d.npi||npiFrom(d.id+"i"),taxonomy:tax,license:((d.cred||"MD").split(",")[0].replace(/\W/g,""))+"-"+String(10000+Math.floor(r()*80000)),licenseExp:day(cash?210:45),dea:rx?"B"+d.last[0]+String(1000000+Math.floor(r()*8999999)):"",deaExp:rx?day(420):"",board:cash?"":"Board certified, "+d.specialty,caqh:cash?"":String(10000000+Math.floor(r()*8e7)),caqhAttest:cash?"":day(-100),ptan:takesMedicare?"AZ"+String(100000+Math.floor(r()*899999)):"",pecos:takesMedicare?day(700):"",ahcccs:(d.payers||[]).includes("AHCCCS")?String(100000+Math.floor(r()*899999)):"",malpractice:"Example Mutual Insurance",malExp:day(cash?30:220)},enr);
+  const ehr=cash?"ChiroTouch":"eClinicalWorks";
+  return {
+    practice:{legalName:d.clinic.replace(/&/g,"and")+", PLLC",dba:d.clinic,groupNpi:npiFrom(d.id),ein:"86-"+String(1000000+Math.floor(r()*8999999)),taxonomy:tax,pos:"11 · Office",address:d.address||"",payTo:"",phone:d.phone||"",fax:cash?"":(d.phone||"").replace("555-01","555-02"),ehr,hours:"Mon–Fri 8:00–5:00 MST",medicare:takesMedicare?"Participating":"Not enrolled",selfPay:d.pay==="insurance"?"No":"Yes, with Good Faith Estimates"},
+    providers:[prov],
+    clearinghouse:cash?{name:"",submitterId:"",tx837:false,tx270:false,tx276:false,tx835:false,tx999:false,eraEnrolled:"Not started",eftEnrolled:"Not started",eftBank:"",notes:""}:{name:"Availity",submitterId:"PHX-"+d.id.toUpperCase()+"-"+String(100+Math.floor(r()*899)),tx837:true,tx270:true,tx276:true,tx835:true,tx999:true,eraEnrolled:"All payers",eftEnrolled:"All payers",eftBank:"••"+String(1000+Math.floor(r()*8999)),notes:"",lastTest:now-2*DAY,lastOk:true},
+    payerRules:PAYER_RULES.map(x=>Object.assign({},x)),
+    denials:{notify:"Only when you need something from me",escalate:14,autoAppeal:!cash,agents:true},
+    denialRules:DENIAL_RULES.map(x=>Object.assign({},x)),
+    payments:cash?{autoPost:false,variance:"",cycle:"Every 30 days",statements:2,plans:"Allowed with my approval",planMin:100,smallBal:5,collections:"Never",refunds:"30 days",feeSchedule:day(-60),textToPay:true,cardOnFile:true}:{autoPost:true,variance:5,cycle:"Every 30 days",statements:3,plans:"Allowed",planMin:50,smallBal:10,collections:"After 120 days, with my approval",refunds:"60 days",feeSchedule:day(-300),textToPay:true,cardOnFile:true},
+    hipaa:cash?{phoenixBaa:"Sent for signature",baaDate:"",baaSigner:"",privacyOfficer:"",securityOfficer:"",riskAssess:"",training:"",breach:"",npp:true,mfa:false,encrypt:false}:{phoenixBaa:"Signed",baaDate:day(-400),baaSigner:full(d),privacyOfficer:"Office manager (sample)",securityOfficer:full(d),riskAssess:day(-340),training:day(-200),breach:"Phoenix compliance line, (623) 555-0100",npp:true,mfa:true,encrypt:false},
+    vendors:[{vendor:"Phoenix Medical Billing",use:"Billing, claims and payment posting",baa:cash?"Requested":"Signed",baaDate:cash?"":day(-400)},{vendor:ehr,use:"Health records and scheduling",baa:"Signed",baaDate:day(-700)}].concat(cash?[]:[{vendor:"Availity",use:"Clearinghouse",baa:"Signed",baaDate:day(-400)}]).concat([{vendor:"Text-to-pay service",use:"Patient payment links",baa:cash?"Missing":"Signed",baaDate:cash?"":day(-150)}]),
+    docs:cash?[mkDoc("w9","W-9_2026.pdf",88,2),mkDoc("license","Chiropractic_license.pdf",210,2)]:[mkDoc("w9","W-9_2026.pdf",88,300),mkDoc("einl","CP-575_EIN_letter.pdf",140,300),mkDoc("bank","Voided_check.pdf",95,300),mkDoc("license","Medical_licenses.pdf",310,120),mkDoc("malpractice","Malpractice_certificate.pdf",180,40),mkDoc("baa","Phoenix_BAA_signed.pdf",260,400),mkDoc("medicare","PECOS_approval.pdf",120,500)]
+  };
+}
+const PT_NAMES=[["Taylor","R."],["Brooke","C."],["Luis","M."],["Kim","O."],["Walter","S."],["Erin","F."]];
+const PLAN_NAME={"Aetna":"Aetna Choice POS II","Blue Cross Blue Shield of AZ":"BCBSAZ PPO","Cigna":"Cigna Open Access Plus","Humana":"Humana Gold Plus HMO","Medicare":"Original Medicare Part B","AHCCCS":"AHCCCS Complete Care","TRICARE West":"TRICARE Select","UnitedHealthcare":"UHC Choice Plus"};
+const PLAN_KIND={"Aetna":"POS","Blue Cross Blue Shield of AZ":"PPO","Cigna":"PPO","Humana":"Medicare Advantage","Medicare":"Original Medicare (Part B)","AHCCCS":"AHCCCS health plan","TRICARE West":"TRICARE Select","UnitedHealthcare":"PPO"};
+function memberId(payer,r){
+  const dg=(n)=>Array.from({length:n},()=>Math.floor(r()*10)).join("");
+  if(payer==="Medicare"){const L="ACDEFGHJKMNPQRTUVWXY",l=()=>L[Math.floor(r()*L.length)];return (1+Math.floor(r()*9))+l()+dg(1)+dg(1)+"-"+l()+dg(1)+dg(1)+"-"+l()+l()+dg(2);}
+  if(payer==="Aetna") return "W"+dg(9);
+  return ({"Blue Cross Blue Shield of AZ":"XBA","Cigna":"U","Humana":"H","AHCCCS":"A","TRICARE West":"T","UnitedHealthcare":""}[payer]||"M")+dg(9);
+}
+function blankPatient(){return {id:"p"+Date.now().toString(36)+Math.floor(Math.random()*1e5).toString(36),acct:"P-"+(1100+Math.floor(Math.random()*8000)),created:Date.now(),demo:{},ins1:{},ins2:{},elig:{status:"Not checked"},visit:{},consent:{},docs:[]};}
+function makePatients(d){
+  const r=rng("pts"+d.id), cash=d.pay==="cash", now=Date.now(), day=(x)=>isoDay(now+x*DAY), payers=(d.payers&&d.payers.length)?d.payers:["Aetna","Blue Cross Blue Shield of AZ","UnitedHealthcare"];
+  const plan=cash?["Self-pay","Self-pay","Blue Cross Blue Shield of AZ","Medicare","Self-pay"]:[0,1,2,3,4].map(i=>payers[i%payers.length]);
+  const chiro=d.specialty==="Chiropractic";
+  const list=PT_NAMES.slice(0,5).map(([first,last],i)=>{
+    const p=blankPatient(), payer=plan[i];
+    p.id=d.id+"-p"+i;p.acct="P-"+(1020+i*7);p.created=now-(40-i*6)*DAY;
+    const y=payer==="Medicare"?1950+Math.floor(r()*8):1960+Math.floor(r()*42);
+    const dob=y+"-"+String(1+Math.floor(r()*12)).padStart(2,"0")+"-"+String(1+Math.floor(r()*28)).padStart(2,"0");
+    p.demo={first,last,dob,sex:["F","F","M","F","M"][i],phone:"(602) 555-01"+(50+i),email:first.toLowerCase()+".sample@example.com",address:(300+i*41)+" W Sample St, "+d.city+", AZ "+(d.address||"").slice(-5),language:i===2?"Spanish":"English",guarantor:"Patient",guarantorName:""};
+    p.visit={dx:chiro?["M54.50","M54.41","M51.36","M99.03","M54.2"][i]:["M17.11","E11.9","M54.50","E11.65","G89.29"][i],onset:day(-30-i*12),accident:cash&&i===1?"Auto accident":"No",referring:i===0&&cash?"Dr. Elena Ruiz, NPI on file":""};
+    if(p.visit.accident!=="No"){p.visit.accDate=day(-75);p.visit.accState="AZ";}
+    if(payer==="Self-pay"){p.ins1={payer:"Self-pay"};p.elig={status:""};p.consent={npp:true,financial:true,gfe:i!==4,sms:true};}
+    else{
+      p.ins1={payer,plan:PLAN_NAME[payer]||"",planType:PLAN_KIND[payer]||"",memberId:memberId(payer,r),group:payer==="Medicare"||payer==="AHCCCS"?"":String(100000+Math.floor(r()*899999)),subscriber:first+" "+last,rel:"Self",subDob:dob,effective:day(-300-i*30),term:""};
+      p.consent={aob:true,sof:true,npp:true,financial:true,abn:false,sms:i!==3,roi:i===0};
+      p.docs=[mkDoc("cardF","insurance-card-front.jpg",420,10+i),mkDoc("cardB","insurance-card-back.jpg",390,10+i)];
+    }
+    return p;
+  });
+  if(!cash){
+    runElig(list[0],d);list[0].elig.authReq="Required";list[0].elig.authNo="";
+    runElig(list[2],d);list[2].elig.verifiedOn=day(-45);
+    runElig(list[3],d);
+    list[4].ins1.term=day(-60);runElig(list[4],d);
+  } else {runElig(list[3],d);}
+  return list;
+}
+function practiceOf(id){id=id||S.me;S.practices=S.practices||{};if(!S.practices[id]){S.practices[id]=makePractice(doc(id));save();}return S.practices[id];}
+function patientsOf(id){id=id||S.me;S.patients=S.patients||{};if(!S.patients[id]){S.patients[id]=makePatients(doc(id));save();}return S.patients[id];}
+function findPatient(id){return patientsOf().find(p=>p.id===id);}
+function docsOf(owner){if(owner==="practice"){const p=practiceOf();return p.docs||(p.docs=[]);}const pt=findPatient(owner.slice(3));return pt?(pt.docs||(pt.docs=[])):[];}
+const ptName=(p)=>((p.demo.first||"")+" "+(p.demo.last||"")).trim()||"New patient";
+function ageOf(dob){if(!dob)return null;const b=new Date(dob+"T12:00"),n=new Date();let a=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))a--;return a;}
+function fmtDate(iso){if(!iso)return"";const [y,m,d]=String(iso).split("-").map(Number);if(!y)return esc(iso);return new Date(y,m-1,d).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});}
+function daysSince(iso){if(!iso)return 1e9;return Math.round((Date.now()-new Date(iso+"T12:00").getTime())/DAY);}
+function daysLabel(iso){const n=daysSince(iso);return n<=0?"today":n===1?"yesterday":n+" days ago";}
+function fmtSize(b){return b>=1048576?(b/1048576).toFixed(1)+" MB":Math.max(1,Math.round(b/1024))+" KB";}
+function eligStale(p){const e=p.elig||{};return !e.status||e.status==="Not checked"||daysSince(e.verifiedOn)>30;}
+
+/* Eligibility check (a simulated 270/271 round trip) */
+function runElig(p,d){
+  d=d||me();const payer=p.ins1.payer,r=rng(p.id+payer+(p.ins1.memberId||"")+(p.ins1.term||"")),e=p.elig=p.elig||{},prac=S.practices&&S.practices[d.id];
+  const viaCh=!prac||(prac.clearinghouse&&prac.clearinghouse.tx270);
+  e.verifiedOn=isoDay(Date.now());e.method=viaCh?"Clearinghouse (270/271)":"Payer portal";e.ref=(viaCh?"271-":"WEB-")+String(Math.floor(1e7+r()*9e7));
+  if(!payer||payer==="Self-pay"){e.status="";return "Self-pay patient. Nothing to check.";}
+  if(!p.ins1.memberId){e.status="Needs review";return payerName(payer)+" couldn’t find this member. Check the member ID and date of birth.";}
+  if(p.ins1.term&&p.ins1.term<isoDay(Date.now())){e.status="Inactive";return ptName(p)+"’s "+payerName(payer)+" coverage ended "+fmtDate(p.ins1.term)+". Ask for their new insurance.";}
+  e.status="Active";e.network=(d.payers||[]).includes(payer)?"In network":"Out of network";
+  const chiro=d.specialty==="Chiropractic"||d.specialty==="Physical Therapy";
+  if(payer==="Medicare")Object.assign(e,{ded:283,dedMet:r()<.5?283:Math.round(r()*20)*10,oop:"",oopMet:"",copay:0,coins:20,authReq:"Not required",refReq:"No"});
+  else if(payer==="AHCCCS")Object.assign(e,{ded:0,dedMet:0,oop:0,oopMet:0,copay:0,coins:0,authReq:chiro?"Required":"Not required",refReq:"No"});
+  else if(payer==="TRICARE West")Object.assign(e,{ded:150,dedMet:Math.round(r()*15)*10,oop:1000,oopMet:Math.round(r()*40)*10,copay:[0,25,39][Math.floor(r()*3)],coins:0,authReq:"Not required",refReq:p.ins1.planType==="TRICARE Prime"?"Yes, missing":"No"});
+  else{const ded=[500,1000,1500,2000,3000][Math.floor(r()*5)],oop=ded*3+[0,1000,2000][Math.floor(r()*3)];Object.assign(e,{ded,dedMet:Math.round(ded*r()/10)*10,oop,oopMet:Math.round(oop*r()*0.4/10)*10,copay:[0,25,30,40,50][Math.floor(r()*5)],coins:[10,20,30][Math.floor(r()*3)],authReq:r()<.25?"Required":"Not required",refReq:p.ins1.planType==="HMO"?"Yes, missing":"No"});}
+  if(chiro&&payer!=="Medicare"){e.visitLimit=[20,24,30][Math.floor(r()*3)];e.visitsUsed=Math.floor(r()*8);}else{e.visitLimit="";e.visitsUsed="";}
+  const left=Math.max(0,n0(e.ded)-n0(e.dedMet));
+  return "Coverage active with "+payerName(payer)+". "+(n0(e.copay)?usd(n0(e.copay))+" co-pay. ":"")+(n0(e.ded)?usd(left)+" of the deductible left.":"No deductible.");
+}
+function estimate(p,charge){
+  const e=p.elig||{},payer=p.ins1.payer;
+  if(!payer||payer==="Self-pay")return {amt:charge,why:"Self-pay: the patient pays your self-pay rate. Give them a Good Faith Estimate first."};
+  if(e.status!=="Active")return {amt:null,why:"Check insurance first to see what the patient will owe."};
+  let amt,why;
+  if(n0(e.copay)>0){amt=Math.min(n0(e.copay),charge);why="Their plan has a "+usd2(n0(e.copay))+" co-pay for this kind of visit.";}
+  else{const dl=Math.max(0,n0(e.ded)-n0(e.dedMet)),fromDed=Math.min(charge,dl),co=(charge-fromDed)*n0(e.coins)/100;amt=fromDed+co;why=(fromDed?usd2(fromDed)+" goes toward the deductible":"The deductible is met")+(n0(e.coins)?", plus "+e.coins+"% coinsurance on the rest.":".");}
+  if(n0(e.oop)>0){const left=Math.max(0,n0(e.oop)-n0(e.oopMet));if(amt>left){amt=left;why+=" Capped by the out-of-pocket max.";}}
+  if(e.network==="Out of network")why+=" You’re out of network, so they may owe more.";
+  return {amt:Math.round(amt*100)/100,why};
+}
+function readiness(p){
+  const d=me(),out=[],e=p.elig||{},i=p.ins1||{},c=p.consent||{},pay=i.payer,has=(k)=>(p.docs||[]).some(x=>x.cat===k),add=(t,lv)=>out.push({t,lv:lv||"warn"}),today=isoDay(Date.now());
+  if(!p.demo.dob)add("Add the patient’s date of birth","bad");
+  if(!pay)add("Add their insurance, or mark them as self-pay","bad");
+  else if(pay==="Self-pay"){if(!c.gfe)add("Give a Good Faith Estimate before the visit (No Surprises Act)");}
+  else{
+    if(!i.memberId)add("Add the member ID","bad");
+    if(!e.status||e.status==="Not checked")add("Check insurance before the visit","bad");
+    else if(e.status==="Inactive")add("Coverage is inactive. Ask the patient for their new insurance","bad");
+    else if(e.status==="Needs review")add("The payer couldn’t confirm coverage. Check the member ID and date of birth","bad");
+    else if(daysSince(e.verifiedOn)>30)add("Check insurance again. It was last checked "+daysLabel(e.verifiedOn));
+    if(e.authReq==="Required"&&!e.authNo)add("Get prior authorization before the visit","bad");
+    if(e.authExp&&e.authExp<today)add("The prior authorization has expired","bad");
+    if(e.refReq==="Yes, missing")add("Get a referral from their primary care doctor (HMO)","bad");
+    if(n0(e.visitLimit)&&n0(e.visitsUsed)>=n0(e.visitLimit))add("They’ve used all their covered visits this year");
+    if(!c.aob||!c.sof)add("Get assignment of benefits and a signature on file");
+    if(!has("cardF"))add("Upload the front of the insurance card");
+    if(pay==="Medicare"&&d.specialty==="Chiropractic"&&!c.abn)add("Have them sign an ABN before services Medicare won’t cover from a chiropractor (exams, X-rays, therapies)");
+    if(i.term&&i.term<today&&e.status!=="Inactive")add("The coverage end date has passed","bad");
+    if(e.network==="Out of network")add("You’re out of network with "+payerName(pay)+". Let them know they may owe more","info");
+  }
+  if(!c.npp)add("Have them acknowledge your Notice of Privacy Practices");
+  if(p.visit&&p.visit.accident&&p.visit.accident!=="No"&&!p.visit.claimNo)add("Add the auto or workers’ comp claim number");
+  return out;
+}
+const blocking=(p)=>readiness(p).filter(x=>x.lv!=="info");
+function credAlerts(x){
+  const out=[],chk=(iso,label,within)=>{if(!iso)return;const left=-daysSince(iso);if(left<0)out.push({t:label+" expired",bad:true});else if(left<=within)out.push({t:label+" due in "+left+" days",bad:left<=30});};
+  chk(x.licenseExp,"License",90);chk(x.deaExp,"DEA",90);chk(x.malExp,"Malpractice",60);chk(x.pecos,"Medicare revalidation",90);
+  if(x.caqhAttest){const due=120-daysSince(x.caqhAttest);if(due<0)out.push({t:"CAQH attestation overdue",bad:true});else if(due<=30)out.push({t:"CAQH attestation due in "+due+" days",bad:false});}
+  return out;
+}
+function secProgress(sec,p){
+  if(sec.list==="providers"){const ps=p.providers||[];if(!ps.length)return 0;const req=LISTS.providers.fields.filter(f=>f.req);let a=0,b=0;ps.forEach(x=>req.forEach(f=>{b++;if(filled(x[f.k]))a++;}));return a/b;}
+  if(sec.docs){const have=new Set((p.docs||[]).map(d=>d.cat)),need=sec.docs.filter(d=>!d.opt);return need.filter(d=>have.has(d.k)).length/need.length;}
+  let parts=[];
+  if(sec.fields){const req=sec.fields.filter(f=>f.req),v=p[sec.id]||{};if(req.length)parts.push(req.filter(f=>filled(v[f.k])).length/req.length);}
+  if(sec.list)parts.push((p[sec.list]||[]).length?1:0);
+  if(sec.id==="hipaa")parts.push((p.vendors||[]).every(v=>v.baa!=="Missing"&&v.baa!=="Requested")?1:0.5);
+  return parts.length?parts.reduce((a,b)=>a+b,0)/parts.length:1;
+}
+function setupSections(){return me().pay==="cash"?SETUP.filter(s=>s.id!=="clearinghouse"):SETUP;}
+function setupProgress(p){const xs=setupSections();return xs.reduce((a,s)=>a+secProgress(s,p||practiceOf()),0)/xs.length;}
+
+/* Form rendering */
+function fieldHtml(f,v,prefix,reqKeys){
+  const nm=(prefix?prefix+"__":"")+f.k,id="f_"+nm.replace(/\W/g,"_");
+  if(f.t==="head")return '<h4 class="fhead w">'+esc(f.l)+'</h4>';
+  if(f.t==="chk")return '<label class="check fchk'+(f.w?" w":"")+'"><input type="checkbox" name="'+nm+'" id="'+id+'"'+(v?" checked":"")+'> '+esc(f.l)+'</label>';
+  const rq=reqKeys&&reqKeys.includes(f.k)?" required":"";let input;
+  if(v==null)v="";
+  if(f.t==="sel")input='<select class="input" name="'+nm+'" id="'+id+'"'+rq+'><option value="">Choose…</option>'+f.o.map(o=>'<option'+(o===v?" selected":"")+'>'+esc(o)+'</option>').join("")+'</select>';
+  else if(f.t==="area")input='<textarea class="input" name="'+nm+'" id="'+id+'" placeholder="'+esc(f.ph||"")+'">'+esc(v)+'</textarea>';
+  else{
+    const type={date:"date",num:"number",money:"number",pct:"number",tel:"tel",email:"email"}[f.t]||"text";
+    const extra=f.t==="money"?' min="0" step="0.01" inputmode="decimal"':f.t==="pct"?' min="0" max="100" step="1" inputmode="numeric"':f.t==="num"?' min="0" step="1" inputmode="numeric"':"";
+    input='<input class="input" type="'+type+'" name="'+nm+'" id="'+id+'" value="'+esc(v)+'" placeholder="'+esc(f.ph||"")+'"'+extra+rq+'>';
+    if(f.t==="money"||f.t==="pct")input='<span class="affix '+f.t+'">'+input+'</span>';
+  }
+  return '<label class="field'+(f.w?" w":"")+'"><span>'+esc(f.l)+(f.req?' <i class="req" title="Needed for billing" aria-label="needed for billing">•</i>':'')+'</span>'+input+(f.hint?'<small class="hint">'+esc(f.hint)+'</small>':'')+'</label>';
+}
+function readField(f,el){if(f.t==="chk")return el.checked;if(f.t==="num"||f.t==="money"||f.t==="pct")return el.value===""?"":Number(el.value);return el.value.trim();}
+function readForm(fields,form,prefix){const o={};fields.forEach(f=>{if(f.t==="head")return;const el=form.elements[(prefix?prefix+"__":"")+f.k];if(el)o[f.k]=readField(f,el);});return o;}
+function docsHtml(owner,defs,docs){
+  return '<div class="doc-grid">'+defs.filter(d=>d.k!=="other"||docs.some(x=>x.cat==="other")).map(d=>{const fl=docs.filter(x=>x.cat===d.k);return '<div class="doc-row"><span class="doc-ic'+(fl.length?" ok":"")+'">'+(fl.length?I.check:I.doc)+'</span><div class="body"><b>'+esc(d.l)+'</b>'+(d.opt&&d.k!=="other"?' <span class="muted" style="font-size:12.5px">if it applies</span>':'')+'<div class="meta">'+(fl.length?fl.map(x=>esc(x.name)+' · '+fmtSize(x.size)+' · '+ago(x.ts)+' <button class="link-btn" type="button" data-action="doc-del" data-owner="'+esc(owner)+'" data-doc="'+esc(x.id)+'">Remove</button>').join("<br>"):"Not uploaded yet")+'</div></div></div>';}).join("")+'</div>'+
+  '<form class="upload" data-form="doc" data-owner="'+esc(owner)+'"><select class="input" name="cat" aria-label="Document type">'+defs.map(d=>'<option value="'+d.k+'">'+esc(d.l)+'</option>').join("")+'</select><input class="input" type="file" name="files" multiple required aria-label="Choose files" accept=".pdf,.png,.jpg,.jpeg,.heic,.doc,.docx"><button class="btn primary" type="submit">'+I.upload+'Upload</button></form>'+
+  '<p class="hint" style="margin-top:8px">Demo: only the file name and size are kept, in this browser. Nothing is sent anywhere. Don’t use real patient documents.</p>';
+}
+function cellHtml(key,col,x){
+  const v=x[col];
+  if(key==="providers"){
+    if(col==="name")return '<b>'+esc(x.name)+'</b>'+(x.cred?', '+esc(x.cred):'');
+    if(col==="license")return esc(x.license||"—")+(x.licenseExp?'<div class="muted" style="font-size:12.5px">Expires '+fmtDate(x.licenseExp)+'</div>':'');
+    if(col==="status"){const al=credAlerts(x),inn=PAYERS.filter(p=>x[payerKey(p)]==="In network").length,pend=PAYERS.filter(p=>x[payerKey(p)]==="Pending").length;return '<div style="display:flex;gap:6px;flex-wrap:wrap">'+(al.length?al.map(a=>'<span class="pill '+(a.bad?"bad":"pending")+'">'+esc(a.t)+'</span>').join(""):'<span class="pill ok">Up to date</span>')+'</div><div class="muted" style="font-size:12.5px;margin-top:4px">'+inn+' in network'+(pend?' · '+pend+' pending':'')+'</div>';}
+  }
+  if(key==="payerRules"){
+    if(col==="payer")return '<b>'+esc(payerName(x.payer))+'</b>';
+    if(col==="timely"||col==="appeal")return v?v+" days":'<span class="muted">Check contract</span>';
+    if(col==="auth")return '<span style="white-space:normal;display:block;min-width:220px">'+esc(v||"—")+'</span>';
+  }
+  if(key==="denialRules"){
+    if(col==="code")return '<b>'+esc(v)+'</b>';
+    if(col==="meaning")return '<span style="white-space:normal;display:block;min-width:200px">'+esc(v)+'</span>';
+    if(col==="owner")return '<span class="pill '+(v==="Phoenix"?"ok":v==="Practice"?"pending":"accepted")+'">'+esc(v||"—")+'</span>';
+    if(col==="days")return v===0||v==="0"?"Same day":v?v+" days":"—";
+  }
+  if(key==="vendors"&&col==="baa")return '<span class="pill '+({Signed:"ok","Not needed":"plain",Requested:"pending",Missing:"bad"}[v]||"plain")+'">'+esc(v||"—")+'</span>';
+  if(key==="vendors"&&col==="vendor")return '<b>'+esc(v)+'</b>';
+  return esc(v==null||v===""?"—":v);
+}
+function listHtml(key,items){
+  const L=LISTS[key];
+  return '<div class="list-h"><h3>'+esc(L.plural)+'</h3><button class="btn sm primary" type="button" data-action="list-add" data-list="'+key+'">'+I.plus+'Add '+L.one+'</button></div>'+
+  (items.length?'<div class="table-wrap"><table><thead><tr>'+L.cols.map(c=>'<th>'+c[1]+'</th>').join("")+'<th></th></tr></thead><tbody>'+items.map((x,i)=>'<tr>'+L.cols.map(c=>'<td>'+cellHtml(key,c[0],x)+'</td>').join("")+'<td class="r"><button class="btn sm" type="button" data-action="list-edit" data-list="'+key+'" data-i="'+i+'">Edit</button></td></tr>').join("")+'</tbody></table></div>':'<div class="empty">Nothing here yet.</div>');
+}
+function openListModal(key,i){
+  const L=LISTS[key],x=i>=0?(practiceOf()[key]||[])[i]||{}:{};
+  modal((i>=0?"Edit ":"Add ")+L.one,'<form data-form="list" data-list="'+key+'" data-i="'+i+'"><div class="fgrid">'+L.fields.map(f=>fieldHtml(f,x[f.k],"",[L.fields[0].k])).join("")+'</div><div class="foot">'+(i>=0?'<button class="btn danger" type="button" data-action="list-del" data-list="'+key+'" data-i="'+i+'" style="margin-right:auto">Remove</button>':'')+'<button class="btn" type="button" data-action="close-modal">Cancel</button><button class="btn primary" type="submit">Save</button></div></form>');
+}
+
+/* Billing sub-pages */
+function hashParts(){return (location.hash||"").slice(1).split("/");}
+function billingTabs(sub){
+  const d=me(),pct=Math.round(setupProgress()*100),n=patientsOf().length,running=AG.running?'<span class="spin" style="margin-left:8px;color:var(--green-ink)"></span>':'';
+  const tabs=[["","Overview",null],["patients","Patients",n],["agents","Agents",null],["setup",'<span class="t-long">Practice setup</span><span class="t-short">Setup</span>',pct+"%"]];
+  return '<div class="tabs" role="tablist" aria-label="Billing sections">'+tabs.map(([k,l,c])=>'<a class="tab" role="tab" href="#billing'+(k?"/"+k:"")+'" aria-selected="'+(sub===k)+'">'+l+(c!=null?'<span class="c">'+c+'</span>':'')+(k==="agents"?running:'')+'</a>').join("")+'</div>';
+}
+function meter(label,a,b){return '<div class="meter"><div class="row"><span>'+label+'</span><span class="num"><b>'+usd(a)+'</b> of '+usd(b)+' met</span></div><div class="prog"><i style="width:'+(b?Math.round(a/b*100):0)+'%"></i></div></div>';}
+function eligPill(p){const pay=p.ins1.payer;if(!pay)return '<span class="pill plain">No insurance yet</span>';if(pay==="Self-pay")return '<span class="pill cash">Self-pay</span>';const s=(p.elig&&p.elig.status)||"Not checked";return '<span class="pill '+({Active:"ok",Inactive:"bad","Needs review":"pending"}[s]||"plain")+'">'+(s==="Active"?"Active":s)+'</span>';}
+function estOutHtml(p){const est=estimate(p,Number(ui.est)||0);return est.amt==null?'<p class="hint">'+esc(est.why)+'</p>':'<div class="big num">'+usd2(est.amt)+'</div><p class="hint">'+esc(est.why)+' Based on the charge as the allowed amount. The payer’s contracted rate may be lower.</p>';}
+function ptSummaryHtml(p){
+  const e=p.elig||{},pay=p.ins1.payer,iss=readiness(p),todo=iss.filter(x=>x.lv!=="info").length;let cov;
+  if(!pay||pay==="Self-pay")cov='<p style="font-size:14.5px">'+(pay?"Self-pay patient. They pay your self-pay rate, and you give them a Good Faith Estimate before the first visit.":"No insurance on file yet.")+'</p>';
+  else{
+    const checking=ui.checking[p.id];
+    cov='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">'+eligPill(p)+'<button class="btn sm primary" type="button" data-action="elig-check" data-id="'+p.id+'"'+(checking?" disabled":"")+'>'+(checking?'<span class="spin"></span>Checking…':I.shield+"Check insurance")+'</button></div>';
+    if(e.verifiedOn&&e.status)cov+='<p class="hint">Checked '+daysLabel(e.verifiedOn)+(e.method?" via "+esc(e.method):"")+(e.ref?" · Ref "+esc(e.ref):"")+'</p>';
+    if(e.status==="Active"){
+      const dl=n0(e.ded);cov+=dl?meter("Deductible",Math.min(n0(e.dedMet),dl),dl):'<p class="hint">No deductible</p>';
+      if(n0(e.oop))cov+=meter("Out-of-pocket max",Math.min(n0(e.oopMet),n0(e.oop)),n0(e.oop));else if(pay==="Medicare")cov+='<p class="hint">Original Medicare has no out-of-pocket max.</p>';
+      cov+='<dl class="kv2"><dt>Network</dt><dd>'+esc(e.network||"Unknown")+'</dd><dt>Co-pay</dt><dd>'+(n0(e.copay)?usd2(n0(e.copay)):"None")+'</dd><dt>Coinsurance</dt><dd>'+(n0(e.coins)?e.coins+"%":"None")+'</dd>'+(n0(e.visitLimit)?'<dt>Visits left this year</dt><dd>'+Math.max(0,n0(e.visitLimit)-n0(e.visitsUsed))+' of '+n0(e.visitLimit)+'</dd>':'')+'<dt>Prior auth</dt><dd>'+esc(e.authReq||"Unknown")+(e.authNo?" · "+esc(e.authNo):"")+'</dd></dl>';
+    }
+  }
+  return '<section class="card"><div class="card-h"><h3>Coverage and cost</h3></div><div class="card-b" style="display:flex;flex-direction:column;gap:10px">'+cov+'<div class="est"><label class="field"><span>What will they owe for a visit of…</span><span class="affix money"><input class="input" id="estAmt" type="number" min="0" step="1" value="'+esc(ui.est)+'"></span></label><div id="estOut">'+estOutHtml(p)+'</div></div></div></section>'+
+  '<section class="card"><div class="card-h"><h3>Before the visit</h3><span class="muted" style="font-size:13.5px">'+(todo?todo+" to do":"")+'</span></div><div class="card-b">'+(iss.length?'<ul class="checklist">'+iss.map(x=>'<li class="'+x.lv+'">'+esc(x.t)+'</li>').join("")+'</ul>':'')+(todo?'':'<p style="font-size:14.5px;margin-top:'+(iss.length?"10px":"0")+'"><span class="pill ok">Ready to bill</span> Everything’s in place for a clean claim.</p>')+'<button class="btn sm" type="button" data-action="agent-claim-for" data-id="'+p.id+'" style="margin-top:12px">'+I.spark+'Run the claim agents</button></div></section>';
+}
+function viewPatients(){
+  const ps=patientsOf(),q=ui.pq.trim().toLowerCase(),withB=ps.map(p=>({p,b:blocking(p)}));
+  const rows=withB.filter(({p})=>!q||[ptName(p),p.ins1.payer,p.ins1.memberId,p.acct].join(" ").toLowerCase().includes(q)).filter(({b})=>ui.pf==="all"||(ui.pf==="todo"?b.length:!b.length));
+  const nTodo=withB.filter(x=>x.b.length).length,stale=ps.filter(p=>p.ins1.payer&&p.ins1.payer!=="Self-pay"&&eligStale(p)).length;
+  return '<div class="stack">'+billingTabs("patients")+'<div class="page-head" style="margin-bottom:0"><div><span class="caps">Billing</span><h1>Patients</h1><p>Registration, insurance and benefits for everyone you see. Check coverage before the visit and claims go out clean the first time.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap">'+(stale?'<button class="btn" data-action="elig-all">'+I.shield+'Check insurance for '+stale+'</button>':'')+'<button class="btn primary" data-action="new-patient">'+I.plus+'Add a patient</button></div></div>'+
+  '<div><div class="toolbar"><label class="search">'+I.search+'<input class="input" id="pq" type="search" placeholder="Search by name, insurance or member ID" value="'+esc(ui.pq)+'" aria-label="Search patients"></label></div>'+
+  '<div class="chips">'+[["all","Everyone",ps.length],["todo","Needs something",nTodo],["ready","Ready to bill",ps.length-nTodo]].map(([k,l,c])=>'<button class="chip" data-action="pt-filter" data-f="'+k+'" aria-pressed="'+(ui.pf===k)+'">'+l+' · '+c+'</button>').join("")+'</div>'+
+  (rows.length?'<section class="card"><div class="card-b table-wrap" style="padding-top:10px"><table><thead><tr><th>Patient</th><th>Insurance</th><th>Coverage</th><th class="r">Deductible left</th><th class="r">Co-pay</th><th>Next step</th></tr></thead><tbody>'+rows.map(({p,b})=>{const e=p.elig||{},act=e.status==="Active"&&p.ins1.payer!=="Self-pay";return '<tr><td><a href="#billing/patient/'+p.id+'"><b>'+esc(ptName(p))+'</b></a><div class="muted" style="font-size:12.5px">'+(p.demo.dob?fmtDate(p.demo.dob)+" · age "+ageOf(p.demo.dob):"No date of birth")+'</div></td><td>'+esc(p.ins1.payer?payerName(p.ins1.payer):"—")+'<div class="muted" style="font-size:12.5px">'+esc(p.ins1.memberId||"")+'</div></td><td>'+eligPill(p)+(e.verifiedOn&&e.status?'<div class="muted" style="font-size:12.5px">Checked '+daysLabel(e.verifiedOn)+'</div>':'')+'</td><td class="r num">'+(act?(n0(e.ded)?usd(Math.max(0,n0(e.ded)-n0(e.dedMet))):"None"):"—")+'</td><td class="r num">'+(act?(n0(e.copay)?usd(n0(e.copay)):"None"):"—")+'</td><td class="wrap">'+(b.length?'<span style="color:var(--'+(b[0].lv==="bad"?"bad":"warn")+');font-weight:600">'+esc(b[0].t)+'</span>'+(b.length>1?' <span class="muted">+'+(b.length-1)+' more</span>':''):'<span class="pill ok">Ready to bill</span>')+'</td></tr>';}).join("")+'</tbody></table></div></section>':'<div class="card empty">No patients match. Try another search or filter.</div>')+
+  '</div></div>';
+}
+function viewNewPatient(){
+  return '<div class="stack">'+billingTabs("patients")+'<div><a class="back-link" href="#billing/patients">'+I.back+'All patients</a><div class="page-head" style="margin-bottom:0"><div><span class="caps">New patient</span><h1>Add a patient</h1><p>Start with the basics and their insurance card. On the next screen you can check coverage, record benefits and upload documents.</p></div></div></div>'+
+  '<form class="stack" data-form="newpt">'+PT.slice(0,2).map(sec=>'<section class="card"><div class="card-h"><h3>'+sec.title+'</h3></div><div class="card-b"><div class="fgrid">'+sec.fields.map(f=>fieldHtml(f,f.k==="language"?"English":f.k==="guarantor"?"Patient":f.k==="rel"?"Self":"",sec.id,["first","last","dob","sex","payer"])).join("")+'</div></div></section>').join("")+
+  '<p class="hint">Demo only: use made-up details. Never enter real patient information (PHI) here.</p><div class="foot"><a class="btn" href="#billing/patients">Cancel</a><button class="btn primary" type="submit">'+I.plus+'Create patient</button></div></form></div>';
+}
+function viewPatient(id){
+  if(id==="new")return viewNewPatient();
+  const p=findPatient(id);
+  if(!p)return '<div class="stack">'+billingTabs("patients")+'<div class="card empty">We couldn’t find that patient. <a href="#billing/patients">Back to patients</a></div></div>';
+  const dm=p.demo,age=ageOf(dm.dob);
+  return '<div class="stack">'+billingTabs("patients")+'<div><a class="back-link" href="#billing/patients">'+I.back+'All patients</a><div class="page-head" style="margin-bottom:0"><div><span class="caps">Patient · '+esc(p.acct||"")+'</span><h1>'+esc(ptName(p))+'</h1><p>'+(dm.dob?"Born "+fmtDate(dm.dob)+(age!=null?" (age "+age+")":""):"No date of birth")+(dm.sex?" · "+esc(dm.sex):"")+' · '+esc(p.ins1.payer?payerName(p.ins1.payer):"No insurance")+'</p></div><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="saved" id="savedNote">'+I.check+'Saves as you go</span><button class="btn sm danger" type="button" data-action="pt-del" data-id="'+p.id+'">Remove patient</button></div></div></div>'+
+  '<div class="pt-layout"><div class="stack"><form class="stack" data-form="auto" data-autosave="pt" data-id="'+p.id+'">'+PT.map(sec=>'<section class="card"><div class="card-h"><h3>'+sec.title+'</h3></div><div class="card-b"><div class="fgrid">'+sec.fields.map(f=>fieldHtml(f,(p[sec.id]||{})[f.k],sec.id)).join("")+'</div></div></section>').join("")+'</form>'+
+  '<section class="card"><div class="card-h"><h3>Supporting documents</h3></div><div class="card-b">'+docsHtml("pt:"+p.id,PATIENT_DOCS,p.docs||[])+'</div></section></div><aside class="pt-side" id="ptSummary">'+ptSummaryHtml(p)+'</aside></div></div>';
+}
+function setupNavHtml(cur){const p=practiceOf(),cash=me().pay==="cash";return SETUP.map(s=>{const na=cash&&s.id==="clearinghouse",v=Math.round(secProgress(s,p)*100);return '<a class="snav" href="#billing/setup/'+s.id+'"'+(s.id===cur?' aria-current="page"':'')+'>'+I[s.ic]+'<span>'+s.title+'</span><span class="pct'+(v===100&&!na?" done":"")+'">'+(na?"Later":v===100?"✓ Done":v+"%")+'</span></a>';}).join("");}
+function overallHtml(){const pct=Math.round(setupProgress()*100);return '<span>'+pct+'% set up</span><div class="prog"><i style="width:'+pct+'%"></i></div>';}
+function viewSetup(secId){
+  const p=practiceOf(),m=me(),sec=SETUP.find(s=>s.id===secId)||SETUP[0],i=SETUP.indexOf(sec),next=SETUP[i+1],cash=m.pay==="cash";let body="";
+  if(cash&&sec.id==="clearinghouse")body+='<div class="notice" style="margin-bottom:14px"><b>Not needed yet.</b> Cash-pay practices don’t send insurance claims. Fill this in when you start taking insurance and Phoenix will handle the enrollment.</div>';
+  if(sec.note)body+='<p class="hint" style="margin-bottom:12px">'+esc(sec.note)+'</p>';
+  if(sec.fields)body+='<form class="fgrid" data-form="auto" data-autosave="setup" data-sec="'+sec.id+'">'+sec.fields.map(f=>fieldHtml(f,(p[sec.id]||{})[f.k],sec.id)).join("")+'</form>';
+  if(sec.id==="clearinghouse"){const c=p.clearinghouse||{};body+='<div class="conn"><div class="body"><b>Connection</b><div class="muted">'+(c.lastTest?(c.lastOk?"Working. Last test "+ago(c.lastTest)+", test file accepted (999).":"Last test failed "+ago(c.lastTest)+"."):"Not tested yet.")+'</div></div><button class="btn sm" type="button" data-action="ch-test"'+(ui.testing?" disabled":"")+'>'+(ui.testing?'<span class="spin"></span>Testing…':'Test connection')+'</button></div>';}
+  if(sec.list)body+=listHtml(sec.list,p[sec.list]||[]);
+  if(sec.docs)body+=docsHtml("practice",sec.docs,p.docs||[]);
+  return '<div class="stack">'+billingTabs("setup")+'<div class="page-head" style="margin-bottom:0"><div><span class="caps">Billing</span><h1>Practice setup</h1><p>Everything Phoenix needs to bill for '+esc(m.clinic)+'. Fields marked with a red dot are needed for clean claims. Changes save as you go.</p></div><div class="overall" id="setupOverall">'+overallHtml()+'</div></div>'+
+  '<div class="setup"><nav class="setup-nav" id="setupNav" aria-label="Setup sections">'+setupNavHtml(sec.id)+'</nav><section class="card"><div class="card-h" style="flex-wrap:wrap;align-items:flex-start"><div style="flex:1 1 300px"><h2 style="font-size:20px">'+sec.title+'</h2><p class="muted" style="font-size:14.5px;margin-top:2px">'+sec.intro+'</p></div><span class="saved" id="savedNote">'+I.check+'Saves as you go</span></div><div class="card-b">'+body+'<div class="foot" style="margin-top:22px">'+(next?'<a class="btn primary" href="#billing/setup/'+next.id+'">Next: '+next.title+'</a>':'<a class="btn primary" href="#billing">Back to billing</a>')+'</div></div></section></div></div>';
+}
+function flashSaved(){const n=$("#savedNote");if(!n)return;n.classList.add("on");n.innerHTML=I.check+"Saved";clearTimeout(ui.savedT);ui.savedT=setTimeout(()=>{n.classList.remove("on");n.innerHTML=I.check+"Saves as you go";},1800);}
+function autosave(form,el){
+  const parts=el.name.split("__"),sec=parts[0],k=parts[1];
+  if(form.dataset.autosave==="setup"){const def=SETUP.find(s=>s.id===sec),f=def&&def.fields.find(x=>x.k===k);if(!f)return;const p=practiceOf();p[sec]=p[sec]||{};p[sec][k]=readField(f,el);save();const nav=$("#setupNav");if(nav)nav.innerHTML=setupNavHtml(sec);const o=$("#setupOverall");if(o)o.innerHTML=overallHtml();}
+  else{const p=findPatient(form.dataset.id),def=PT.find(s=>s.id===sec),f=def&&def.fields.find(x=>x.k===k);if(!p||!f)return;p[sec]=p[sec]||{};p[sec][k]=readField(f,el);save();const s=$("#ptSummary");if(s)s.innerHTML=ptSummaryHtml(p);}
+  flashSaved();
+}
+function startElig(id){
+  const p=findPatient(id);if(!p||ui.checking[id])return;ui.checking[id]=true;render();
+  setTimeout(()=>{const msg=runElig(p,me());delete ui.checking[id];save();render();toast(esc(msg));agentNote("Checked "+ptName(p)+"’s insurance: "+msg);},1400);
+}
+
+/* ---------- Billing agents: two pipelines, one assistant watching ---------- */
+const AGENTS=[
+  {k:"sage",n:"Sage",c:"#5f8f4e",role:"Reads the visit",path:"claim"},
+  {k:"agave",n:"Agave",c:"#2a8a83",role:"Checks the codes",path:"claim"},
+  {k:"mesa",n:"Mesa",c:"#b5653a",role:"Runs the pre-flight",path:"claim"},
+  {k:"ember",n:"Ember",c:"#c8402a",role:"Ranks denials",path:"denial"},
+  {k:"juniper",n:"Juniper",c:"#4a5db0",role:"Pulls payer policy",path:"denial"},
+  {k:"canyon",n:"Canyon",c:"#8e4b97",role:"Drafts the appeal",path:"denial"},
+  {k:"quartz",n:"Quartz",c:"#6d6a80",role:"Double-checks it",path:"denial"}
+];
+const agent=(k)=>AGENTS.find(a=>a.k===k);
+const an=(k)=>{const a=agent(k);return '<span class="an" style="--c:'+a.c+'">'+a.n+'</span>';};
+const AG={running:null};
+const CPT={"98940":"Chiropractic manipulation, 1–2 spinal regions","98941":"Chiropractic manipulation, 3–4 spinal regions","98942":"Chiropractic manipulation, 5 spinal regions","98943":"Manipulation outside the spine","99202":"New patient visit, straightforward","99203":"New patient visit, low complexity","99204":"New patient visit, moderate complexity","99205":"New patient visit, high complexity","99212":"Established patient visit, straightforward","99213":"Established patient visit, low complexity","99214":"Established patient visit, moderate complexity","99215":"Established patient visit, high complexity","97012":"Mechanical traction (often used for spinal decompression)","97014":"Electrical stimulation, unattended (Medicare uses G0283)","97110":"Therapeutic exercise, each 15 minutes","97140":"Manual therapy, each 15 minutes","97530":"Therapeutic activities, each 15 minutes","S8948":"Low-level laser therapy, each 15 minutes (rarely covered)","20610":"Joint injection or aspiration, major joint","72100":"X-ray, lower spine, 2–3 views","72040":"X-ray, neck, 2–3 views","95910":"Nerve conduction study, 7–8 studies","G0283":"Electrical stimulation, unattended (Medicare)"};
+const ICD={"M54.50":"Low back pain, unspecified","M54.41":"Low back pain with sciatica, right side","M54.42":"Low back pain with sciatica, left side","M54.2":"Neck pain (cervicalgia)","M51.36":"Lumbar disc degeneration","M99.01":"Segmental dysfunction, neck","M99.02":"Segmental dysfunction, mid back","M99.03":"Segmental dysfunction, low back","M99.04":"Segmental dysfunction, sacrum","M99.05":"Segmental dysfunction, pelvis","M17.11":"Osteoarthritis, right knee","E11.9":"Type 2 diabetes without complications","E11.42":"Type 2 diabetes with nerve damage (polyneuropathy)","E11.65":"Type 2 diabetes with high blood sugar","G89.29":"Other chronic pain","F41.9":"Anxiety, unspecified","R20.2":"Tingling or numbness of skin","Z47.1":"Aftercare after joint replacement","Z00.00":"Routine adult exam, no problems found","S13.4XXA":"Neck sprain (whiplash), first visit","M79.18":"Muscle pain, other site"};
+function agOf(){S.ag=S.ag||{};return S.ag[S.me]||(S.ag[S.me]={runs:[],claims:[],seq:48600});}
+function splitCodes(s){return String(s||"").toUpperCase().split(/[\s,;]+/).map(x=>x.trim()).filter(Boolean);}
+function sageStep(p,v,d){
+  const lines=["Visit on "+fmtDate(v.dos)+" with "+full(d),ptName(p)+(p.demo.dob?", born "+fmtDate(p.demo.dob):""),p.ins1.payer==="Self-pay"?"Paying out of pocket":(p.ins1.payer?payerName(p.ins1.payer)+" · member ID "+(p.ins1.memberId||"missing"):"No insurance on file"),v.cpt.length+" service"+(v.cpt.length===1?"":"s")+" and "+v.icd.length+" diagnosis code"+(v.icd.length===1?"":"s")+", "+usd2(v.charge)+" billed"],fixes=[];
+  if(!p.demo.dob)fixes.push("Date of birth is missing");
+  if(!p.demo.address)fixes.push("Home address is missing (box 5)");
+  if(!p.ins1.payer)fixes.push("Add insurance or mark the patient as self-pay");
+  if(!v.cpt.length)fixes.push("No services entered");
+  if(!(v.charge>0))fixes.push("Enter what you charged");
+  return {k:"sage",state:fixes.length?"fail":"ok",lines,fixes};
+}
+function agaveStep(p,v,d){
+  const lines=[],fixes=[],warns=[],payer=p.ins1.payer,medicare=payer==="Medicare",chiro=d.specialty==="Chiropractic",mods={};
+  v.cpt.forEach(c=>{if(!/^(\d{5}|[A-Z]\d{4})$/.test(c))fixes.push(c+" isn’t a valid CPT or HCPCS code");else lines.push(c+": "+(CPT[c]||"format OK"));});
+  v.icd.forEach(c=>{if(!/^[A-TV-Z]\d{2}(\.[0-9A-Z]{1,4})?$/.test(c))fixes.push(c+" isn’t a valid ICD-10 code");else lines.push(c+": "+(ICD[c]||"format OK"));});
+  if(!v.icd.length)fixes.push("Add at least one diagnosis code");
+  const em=v.cpt.filter(c=>/^992\d\d$/.test(c)),proc=v.cpt.filter(c=>!/^992\d\d$/.test(c));
+  if(em.length&&proc.length){mods[em[0]]=["25"];lines.push("Added modifier 25 to "+em[0]+": a separate exam on the same day as a procedure");}
+  if(medicare&&chiro){
+    v.cpt.forEach(c=>{if(/^9894[012]$/.test(c)){(mods[c]=mods[c]||[]).push("AT");lines.push("Added AT to "+c+" (active treatment)");}else if(c){(mods[c]=mods[c]||[]).push("GY");warns.push(c+": Medicare doesn’t pay chiropractors for this. Billed with GY so the patient can be charged.");}});
+    const sub=v.icd.findIndex(c=>/^M99\.0[1-5]$/.test(c));
+    if(sub<0)fixes.push("Medicare needs a subluxation diagnosis (M99.01–M99.05) listed first for spinal manipulation");
+    else if(sub>0){const x=v.icd.splice(sub,1)[0];v.icd.unshift(x);lines.push("Moved "+x+" to the first diagnosis, as Medicare requires");}
+  }
+  if(v.cpt.includes("99215")&&v.icd.length&&v.icd.every(c=>/^Z00/.test(c)))fixes.push("A routine exam diagnosis (Z00) doesn’t support 99215. Add the problem you treated.");
+  if(v.cpt.includes("S8948")&&payer&&payer!=="Self-pay")warns.push("S8948 (laser therapy) is rarely covered. Collect from the patient or give a Good Faith Estimate.");
+  v.mods=mods;
+  return {k:"agave",state:fixes.length?"fail":warns.length?"warn":"ok",lines:lines.concat(warns),fixes};
+}
+function mesaStep(p,v,d,prac){
+  const lines=[],fixes=[],warns=[],e=p.elig||{},pay=p.ins1.payer;
+  if(pay==="Self-pay"){lines.push("Self-pay visit, so no claim goes to a payer");lines.push("Superbill ready, so the patient can ask their insurer to reimburse them");return {k:"mesa",state:"ok",lines,fixes,selfpay:true};}
+  if(!pay)return {k:"mesa",state:"fail",lines,fixes:["No payer to send this claim to"]};
+  const age=daysSince(e.verifiedOn);
+  if(e.status!=="Active")fixes.push(e.status==="Inactive"?"Coverage was inactive on the date of service":"Insurance hasn’t been checked yet");
+  else if(age>30)warns.push("Insurance was last checked "+daysLabel(e.verifiedOn)+". Check again before sending");
+  else lines.push("Coverage active (checked "+daysLabel(e.verifiedOn)+")");
+  if(e.authReq==="Required"&&!e.authNo)fixes.push("Prior authorization is required, but there’s no auth number on file");else if(e.authNo)lines.push("Prior auth "+e.authNo+" on file");
+  if(e.refReq==="Yes, missing")fixes.push("The HMO referral is missing");
+  const rule=(prac.payerRules||[]).find(r=>r.payer===pay);
+  if(rule&&rule.timely){const left=Number(rule.timely)-daysSince(v.dos);if(left<0)fixes.push("Past "+payerName(pay)+"’s "+rule.timely+"-day filing limit");else if(left<15)warns.push("Only "+left+" days left to file with "+payerName(pay));else lines.push("Inside the "+rule.timely+"-day filing limit ("+left+" days left)");}
+  const pr=prac.practice||{},prov=(prac.providers||[])[0]||{};
+  if(!pr.groupNpi||!pr.ein)fixes.push("Practice setup is missing the group NPI or tax ID");else lines.push("Billing provider NPI and tax ID on file");
+  if(!prov.npi)fixes.push("The rendering provider’s NPI is missing");
+  const enr=prov[payerKey(pay)];if(enr&&enr!=="In network")warns.push((prov.name||"The provider")+" is “"+enr+"” with "+payerName(pay)+", so expect out-of-network pricing");
+  const ch=prac.clearinghouse||{};if(!ch.name||!ch.tx837)fixes.push("No clearinghouse is set up for 837P claims");else lines.push("Ready to send through "+ch.name);
+  if(!p.ins1.memberId)fixes.push("The member ID is missing");
+  if(!(p.consent||{}).aob||!(p.consent||{}).sof)fixes.push("Assignment of benefits or signature on file is missing");
+  const est=estimate(p,v.charge);if(est.amt!=null)lines.push("Patient’s estimated share: "+usd2(est.amt));
+  return {k:"mesa",state:fixes.length?"fail":warns.length?"warn":"ok",lines:lines.concat(warns),fixes};
+}
+function denialTargets(){const b=billing(me());return b.cash?[]:b.issues.filter(x=>!S.fixed[x.id]);}
+function appealLetter(x,prac,d){
+  const pr=prac.practice||{},prov=(prac.providers||[])[0]||{};
+  const why={"CO-197":"The service was medically necessary, and authorization was in place. Authorization number: {{answer}}. The authorization record and visit note are attached.","CO-16":"The original claim left out the referring provider. The corrected claim now includes it in box 17b: {{answer}}.","CO-27":"The patient had active coverage on the date of service under a different plan. We’re sending the claim to the correct payer ({{answer}}) and ask that you close this claim.","CO-11":"The diagnosis was coded incorrectly. The provider’s note explains the visit: {{answer}}. The corrected diagnosis and the provider’s addendum are attached."}[x.carc]||"Please reconsider this claim. Additional information: {{answer}}.";
+  return [pr.legalName||d.clinic,(pr.address||"")+(pr.groupNpi?" · NPI "+pr.groupNpi:"")+(pr.ein?" · Tax ID "+pr.ein:""),"",new Date().toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"}),"",payerName(x.payer)+", Appeals and Reconsiderations","","Re: Request for reconsideration of claim "+x.claimNo,"Patient: "+x.patient+" (member ID on file)","Date of service: "+x.dos+" · CPT "+x.cpt+" · ICD-10 "+x.icd+" · Billed "+usd2(x.amount),"Denial: "+x.carc+" ("+x.carcText+")","","To whom it may concern,","","We’re asking you to reconsider the denial of the claim above. "+why,"","Please reprocess the claim for payment. If you need anything else, contact Phoenix Medical Billing at (623) 555-0100.","","Sincerely,","",(prov.name||full(d))+(prov.cred?", "+prov.cred:""),"NPI "+(prov.npi||"on file"),"Submitted by Phoenix Medical Billing on behalf of "+(pr.dba||d.clinic),"","Attachments: visit note"+(x.carc==="CO-197"?", authorization record":"")+(x.carc==="CO-11"?", provider addendum":"")+", copy of the remittance (835)"].join("\n");
+}
+function denialSteps(d,prac){
+  const open=denialTargets(),dr=prac.denialRules||[],pr=prac.payerRules||[];
+  const ranked=open.map(x=>{const rule=pr.find(r=>r.payer===x.payer)||{},left=rule.appeal?Number(rule.appeal)-daysSince(x.dosIso)+20:null;return Object.assign({},x,{left,score:x.amount*(1+30/Math.max(5,left==null?60:left))});}).sort((a,b)=>b.score-a.score);
+  const top=ranked[0],rule=pr.find(r=>r.payer===top.payer)||{},drule=dr.find(r=>r.code===top.carc);
+  const ember={k:"ember",state:"ok",lines:ranked.map((x,i)=>(i+1)+". "+payerName(x.payer)+" "+x.carc+" · "+usd(x.amount)+" · "+x.patient+(x.left!=null?" · about "+x.left+" days to appeal":"")),fixes:[]};
+  ember.lines.push("Starting with "+top.claimNo+": highest dollars for the time left");
+  const jun={k:"juniper",state:"ok",lines:[payerName(top.payer)+": "+(rule.appeal?"appeal within "+rule.appeal+" days of the denial":"appeal deadline not on file, so check the contract")+(rule.corrected?", corrected claims within "+rule.corrected+" days":""),drule?"Your workflow for "+top.carc+": "+drule.owner+", within "+(n0(drule.days)?drule.days+" days":"the same day"):"No workflow rule for "+top.carc+" yet",drule?drule.action:"",top.carc==="CO-197"&&rule.auth?"Payer note: prior auth needed for "+rule.auth.toLowerCase():""].filter(Boolean),fixes:[]};
+  if(!rule.appeal)jun.state="warn";
+  const letter=appealLetter(top,prac,d);
+  const can={k:"canyon",state:"ok",lines:[top.carc==="CO-27"?"This one doesn’t need an appeal. Drafted a note to close the claim and rebill the new payer.":"Drafted a first-level appeal for "+top.claimNo+" (1 page)","Cites "+top.carc+", CPT "+top.cpt+" and ICD-10 "+top.icd,"Lists the attachments the payer will expect"],fixes:[]};
+  const q={k:"quartz",state:"warn",lines:["Claim number, date of service and denial code match the remittance","Uses patient initials only (minimum necessary)",top.left==null||top.left>0?"Inside the appeal window":"The appeal window may have closed","Signed by the rendering provider"],fixes:[],ask:top.ask,ph:top.ph};
+  q.lines.push("One thing needed from you: "+top.ask);
+  return {steps:[ember,jun,can,q],top,letter,count:open.length};
+}
+function startClaimRun(pid,v){
+  if(AG.running)return toast("The agents are still working on the last run.");
+  const d=me(),p=findPatient(pid),prac=practiceOf();if(!p)return;
+  const steps=[sageStep(p,v,d),agaveStep(p,v,d),mesaStep(p,v,d,prac)];
+  const fixes=steps.flatMap(s=>s.fixes),warns=steps.some(s=>s.state==="warn"),selfpay=steps[2].selfpay;
+  const run={id:"run"+Date.now(),type:"claim",created:Date.now(),pid,patient:ptName(p),visit:v,steps:steps.map(s=>({k:s.k,state:"wait",lines:[],fixes:[]})),final:steps,result:selfpay?{state:"ok",title:"Superbill ready",text:"No claim needed for a self-pay visit. Give "+ptName(p)+" the superbill so they can ask their insurer to reimburse them."}:fixes.length?{state:"fail",title:fixes.length+" thing"+(fixes.length>1?"s":"")+" to fix before this claim can go",items:fixes}:{state:warns?"warn":"ok",title:warns?"Ready to send, with a heads-up":"Clean claim. Ready to send",text:"Mesa checked "+steps[2].lines.length+" things. "+(warns?"Look over the notes above, then send it.":"Nothing is missing.")},selfpay};
+  playRun(run);
+}
+function startDenialRun(){
+  if(AG.running)return toast("The agents are still working on the last run.");
+  const d=me(),prac=practiceOf();
+  if(!denialTargets().length){toast(d.pay==="cash"?"Cash-pay practices don’t get insurance denials.":"No open denials right now.");return;}
+  const r=denialSteps(d,prac);
+  const run={id:"run"+Date.now(),type:"denial",created:Date.now(),issueId:r.top.id,patient:r.top.patient,steps:r.steps.map(s=>({k:s.k,state:"wait",lines:[],fixes:[]})),final:r.steps,letter:r.letter,ask:r.top.ask,ph:r.top.ph,claimNo:r.top.claimNo,payer:r.top.payer,result:{state:"warn",title:"Appeal drafted for "+r.top.claimNo,text:"Add the missing detail ("+r.top.ask+"), read it over and approve. Maria sends it today."+(r.count>1?" "+(r.count-1)+" more denial"+(r.count>2?"s":"")+" queued after this one.":"")}};
+  playRun(run);
+}
+function playRun(run){
+  const ag=agOf();ag.runs.unshift(run);ag.runs=ag.runs.slice(0,12);AG.running=run.id;run.status="running";
+  if(route()!=="billing"||hashParts()[1]!=="agents")location.hash="#billing/agents";
+  botWatch(true);
+  let i=0;
+  const step=()=>{
+    if(i>=run.steps.length){run.status="done";AG.running=null;save();botWatch(false);render();const a=agent(run.steps[run.steps.length-1].k);toast("<b>"+a.n+"</b> finished: "+esc(run.result.title));agentNote((run.type==="claim"?"Claim agents finished for ":"Denial agents finished for ")+run.patient+": "+run.result.title+".",run.type==="claim"?[{l:"See the result",h:"#billing/agents"}]:[{l:"Review the appeal",a:"agent-review",id:run.id}]);return;}
+    run.steps[i].state="work";render();
+    setTimeout(()=>{Object.assign(run.steps[i],run.final[i],{state:run.final[i].state});i++;save();step();},1000);
+  };
+  step();
+}
+function agentMap(run){
+  const st={};if(run)run.steps.forEach(s=>st[s.k]=s.state);
+  return '<div class="agents-map"><div class="hub-pill"><i></i>Ask Phoenix <small>'+(AG.running?"Watching the agents work":"Watching everything")+'</small></div><div class="paths"><span>Claim path</span><span>Denial path</span></div><div class="agent-row">'+AGENTS.map((a,i)=>{const s=st[a.k];return '<div class="agent'+(s==="work"?" work":"")+(run&&!s?" dim":"")+'"><span class="orb" style="--c:'+a.c+'">'+a.n[0]+(s==="ok"||s==="warn"||s==="fail"?'<span class="badge '+s+'">'+(s==="ok"?"✓":"!")+'</span>':'')+'</span><b>'+a.n+'</b><span class="no">'+(i+1)+'</span><span class="role">'+a.role+'</span></div>';}).join("")+'</div>'+
+  '<div class="story"><p>A claim arrives. '+an("sage")+' reads it, '+an("agave")+' checks the codes and '+an("mesa")+' runs the pre-flight check. Then the claim goes.</p><p>If a denial comes back, '+an("ember")+' ranks it, '+an("juniper")+' pulls the payer’s policy, '+an("canyon")+' drafts the appeal and '+an("quartz")+' checks it before it leaves.</p><p class="all">The whole time, Ask Phoenix is watching. Tap the round button to ask anything in plain English.</p></div></div>';
+}
+function runDetail(run){
+  const rows=run.steps.map(s=>{const a=agent(s.k),label={wait:"Waiting",work:"Working…",ok:"Done",warn:"Done, with notes",fail:"Found problems"}[s.state];return '<div class="slog"><span class="orb sm" style="--c:'+a.c+'">'+a.n[0]+'</span><div class="body"><div class="head"><b>'+a.n+'</b><span class="muted" style="font-size:13px">'+a.role+'</span><span class="pill '+({ok:"ok",warn:"pending",fail:"bad",work:"accepted"}[s.state]||"plain")+'">'+(s.state==="work"?'<span class="spin" style="width:11px;height:11px"></span>':'')+label+'</span></div>'+(s.lines.length?'<ul>'+s.lines.map(l=>'<li>'+esc(l)+'</li>').join("")+'</ul>':'')+(s.fixes&&s.fixes.length?'<ul class="fixes">'+s.fixes.map(l=>'<li>'+esc(l)+'</li>').join("")+'</ul>':'')+'</div></div>';}).join("");
+  let res="";
+  if(run.status==="done"){
+    const r=run.result;let acts="";
+    if(run.type==="claim"){
+      if(run.selfpay)acts='<button class="btn primary" data-action="superbill" data-id="'+run.id+'">'+I.doc+'Open superbill</button>';
+      else if(r.state==="fail"){const prac=(r.items||[]).some(x=>/clearinghouse|Practice setup|rendering provider/i.test(x)),pat=(r.items||[]).some(x=>!/clearinghouse|Practice setup|rendering provider/i.test(x));acts=(pat?'<a class="btn primary" href="#billing/patient/'+run.pid+'">Fix it on the patient</a>':'')+(prac?'<a class="btn'+(pat?'':' primary')+'" href="#billing/setup/'+((r.items||[]).some(x=>/clearinghouse/i.test(x))?"clearinghouse":"providers")+'">Open practice setup</a>':'');}
+      else acts=run.sent?'<span class="pill ok">Sent as '+esc(run.sent)+'</span>':'<button class="btn primary" data-action="agent-send" data-id="'+run.id+'">'+I.send+'Send claim (837P)</button>';
+    } else acts=run.approved?'<span class="pill ok">Appeal sent</span>':'<button class="btn primary" data-action="agent-review" data-id="'+run.id+'">Review and approve</button>';
+    res='<div class="result '+r.state+'"><div><h4>'+esc(r.title)+'</h4>'+(r.items?'<ul>'+r.items.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>':'<p style="font-size:14.5px">'+esc(r.text||"")+'</p>')+'</div><div style="display:flex;gap:8px;flex-wrap:wrap">'+acts+'</div></div>';
+  }
+  return '<section class="card"><div class="card-h"><h3>'+(run.type==="claim"?"Claim for "+esc(run.patient):"Denial for "+esc(run.patient))+'</h3><span class="muted" style="font-size:13px">'+(run.status==="running"?"Running now":ago(run.created))+'</span></div><div class="card-b">'+rows+res+'</div></section>';
+}
+function viewAgents(){
+  const d=me(),ag=agOf(),run=ag.runs[0],ps=patientsOf(),cash=d.pay==="cash",open=denialTargets();
+  const chiro=d.specialty==="Chiropractic",defP=ui.agP&&findPatient(ui.agP)?ui.agP:(ps[0]&&ps[0].id);
+  const dp=findPatient(defP),medi=dp&&dp.ins1.payer==="Medicare";
+  const defCpt=chiro?(medi?"98941":"98941, 97012"):d.specialty==="Orthopedic Surgery"?"99214, 20610":"99214";
+  const defIcd=chiro?(medi?"M99.03, M54.50":"M54.50"):((dp&&dp.visit.dx)||"M54.50");
+  const claimForm='<form class="stack" data-form="agent-claim" style="gap:12px"><label class="field"><span>Patient</span><select class="input" name="pid" id="agP">'+ps.map(p=>'<option value="'+p.id+'"'+(p.id===defP?" selected":"")+'>'+esc(ptName(p))+' · '+esc(p.ins1.payer?payerName(p.ins1.payer):"No insurance")+'</option>').join("")+'</select></label><div class="two"><label class="field"><span>Date of service</span><input class="input" type="date" name="dos" value="'+isoDay(Date.now())+'" required></label><label class="field"><span>Charge</span><span class="affix money"><input class="input" type="number" name="charge" min="0" step="0.01" value="'+(chiro?145:185)+'" required></span></label></div><label class="field"><span>Services (CPT or HCPCS)</span><input class="input" name="cpt" id="agCpt" value="'+defCpt+'" required></label><label class="field"><span>Diagnoses (ICD-10)</span><input class="input" name="icd" id="agIcd" value="'+defIcd+'"></label><div class="foot" style="justify-content:flex-start"><button class="btn primary" type="submit"'+(AG.running?" disabled":"")+'>'+I.spark+'Run the claim agents</button></div></form>';
+  const denialCard='<section class="card"><div class="card-h"><h3>Work my denials</h3></div><div class="card-b" style="display:flex;flex-direction:column;gap:12px">'+(cash?'<p class="muted" style="font-size:14.5px">You’re cash-pay, so there are no insurance denials to work. When you start taking insurance, '+an("ember")+' and the others will pick up every denial automatically.</p>':open.length?'<p style="font-size:14.5px">'+open.length+' open denial'+(open.length>1?"s":"")+' worth '+usd(open.reduce((a,x)=>a+x.amount,0))+'. The agents rank them, pull the payer’s rules and draft the appeal. Nothing is sent until you approve it.</p><ul class="checklist">'+open.map(x=>'<li class="bad">'+esc(payerName(x.payer))+' · '+x.carc+' · '+usd(x.amount)+' · '+esc(x.patient)+'</li>').join("")+'</ul><div><button class="btn primary" data-action="agent-denials"'+(AG.running?" disabled":"")+'>'+I.spark+'Run the denial agents</button></div>':'<p class="muted" style="font-size:14.5px">No open denials. Nice work.</p>')+'</div></section>';
+  const claims=ag.claims.length?'<section class="card"><div class="card-h"><h3>Claims the agents sent</h3></div><div class="card-b table-wrap"><table><thead><tr><th>Claim</th><th>Patient</th><th>Payer</th><th class="r">Billed</th><th>Status</th></tr></thead><tbody>'+ag.claims.slice(0,8).map(c=>'<tr><td><b>'+esc(c.id)+'</b><div class="muted" style="font-size:12.5px">'+esc(c.codes)+'</div></td><td>'+esc(c.patient)+'</td><td>'+esc(payerName(c.payer))+'</td><td class="r num">'+usd2(c.charge)+'</td><td><span class="pill '+(c.status==="Accepted by payer (277CA)"?"ok":"accepted")+'">'+esc(c.status)+'</span></td></tr>').join("")+'</tbody></table></div></section>':'';
+  return '<div class="stack">'+billingTabs("agents")+'<div class="page-head" style="margin-bottom:0"><div><span class="caps">Billing agents</span><h1>Seven specialists, one watching over them</h1><p>Each agent does one job well. They check every claim before it leaves and work every denial that comes back, and Phoenix’s team reviews anything that goes to a payer.</p></div></div>'+
+  '<section class="card">'+agentMap(run&&run.status==="running"?run:null)+'</section>'+
+  (run?runDetail(run):'')+
+  '<div class="duo"><section class="card"><div class="card-h"><h3>Check a claim before it goes</h3></div><div class="card-b">'+claimForm+'</div></section>'+denialCard+'</div>'+claims+
+  '<p class="hint">Demo: the agents run in your browser using the rules on this page. Nothing is sent to a real payer.</p></div>';
+}
+function openSuperbill(run){
+  const d=me(),prac=practiceOf(),pr=prac.practice||{},prov=(prac.providers||[])[0]||{},p=findPatient(run.pid)||{demo:{},ins1:{}},v=run.visit;
+  modal("Superbill",'<div class="pad printable"><div class="superbill"><div><h3>'+esc(pr.dba||d.clinic)+'</h3><div class="muted">'+esc(pr.address||"")+' · '+esc(pr.phone||"")+'</div><div class="muted">Group NPI '+esc(pr.groupNpi||"")+' · Tax ID '+esc(pr.ein||"")+' · Taxonomy '+esc(pr.taxonomy||"")+'</div></div><dl class="kv"><dt>Patient</dt><dd>'+esc(ptName(p))+(p.demo.dob?", born "+fmtDate(p.demo.dob):"")+'</dd><dt>Address</dt><dd>'+esc(p.demo.address||"")+'</dd><dt>Provider</dt><dd>'+esc(prov.name||full(d))+(prov.cred?", "+esc(prov.cred):"")+' · NPI '+esc(prov.npi||"")+'</dd><dt>Date of service</dt><dd>'+fmtDate(v.dos)+'</dd><dt>Place of service</dt><dd>'+esc(pr.pos||"11 · Office")+'</dd><dt>Diagnoses</dt><dd>'+v.icd.map(c=>esc(c)+(ICD[c]?" ("+esc(ICD[c])+")":"")).join("<br>")+'</dd></dl><div class="table-wrap"><table><thead><tr><th>CPT</th><th>Service</th><th class="r">Charge</th></tr></thead><tbody>'+v.cpt.map((c,i)=>'<tr><td><b>'+esc(c)+'</b></td><td style="white-space:normal">'+esc(CPT[c]||"")+'</td><td class="r num">'+(i===0?usd2(v.charge):"incl.")+'</td></tr>').join("")+'<tr><td></td><td><b>Paid in full by patient</b></td><td class="r num"><b>'+usd2(v.charge)+'</b></td></tr></tbody></table></div><p class="hint">The patient can send this to their insurer to ask for out-of-network reimbursement. Payment isn’t guaranteed.</p></div><div class="foot no-print"><button class="btn" data-action="close-modal">Close</button><button class="btn primary" data-action="print">Print or save as PDF</button></div></div>');
+}
+function openAppeal(run){
+  modal("Review the appeal",'<form data-form="appeal" data-id="'+run.id+'"><p class="hint" style="font-size:14px">'+an("canyon")+' drafted this and '+an("quartz")+' checked it. Add the one missing detail, make any edits, then approve. Maria sends it to '+esc(payerName(run.payer))+' today.</p><label class="field"><span>'+esc(run.ask)+'</span><input class="input" name="answer" id="apAnswer" required placeholder="'+esc(run.ph||"")+'"></label><label class="field"><span>Appeal letter</span><textarea class="input letter" name="letter" id="apLetter">'+esc(run.letter)+'</textarea></label><div class="foot"><button class="btn" type="button" data-action="close-modal">Not now</button><button class="btn primary" type="submit">Approve and send</button></div></form>');
+}
+
+/* ---------- Ask Phoenix: the main agent in the floating bubble ---------- */
+const BOT={open:false,log:[],busy:false,unread:0};
+const BOTPOS="phoenix-assistant-pos";
+const NAVT=[
+  {l:"Home",h:"#home",w:["home","dashboard","home page","start page"]},
+  {l:"Billing overview",h:"#billing",w:["billing","billing overview","collections","revenue","payments posted"]},
+  {l:"Patients",h:"#billing/patients",w:["patients","patient list","registration","demographics","benefits","patient records"]},
+  {l:"Billing agents",h:"#billing/agents",w:["agents","agent","pipeline","claim scrubber","scrubber","pre-flight","preflight","sage","agave","mesa","ember","juniper","canyon","quartz"]},
+  {l:"Practice setup",h:"#billing/setup",w:["setup","practice setup","onboarding","practice settings","settings"]},
+  {l:"Practice details",h:"#billing/setup/practice",w:["practice details","practice info","tax id","ein","group npi","place of service","practice address"]},
+  {l:"Providers and credentials",h:"#billing/setup/providers",w:["credentials","credentialing","providers","provider","license","licenses","caqh","ptan","dea","malpractice","pecos"]},
+  {l:"Clearinghouse and EDI",h:"#billing/setup/clearinghouse",w:["clearinghouse","clearing house","edi","837p","era enrollment","eft enrollment","availity","waystar","office ally","connectivity","clearinghouse connectivity"]},
+  {l:"Payer rules",h:"#billing/setup/payers",w:["payer rules","payer rule","payers","timely filing","filing limits","payer ids","payer id"]},
+  {l:"Denial workflow",h:"#billing/setup/denials",w:["denial workflow","denial rules","denial settings"]},
+  {l:"Payment workflow",h:"#billing/setup/payments",w:["payment workflow","statements","payment plans","write off","write offs","refunds","collection agency","text to pay","card on file"]},
+  {l:"HIPAA and BAAs",h:"#billing/setup/hipaa",w:["hipaa","baa","baas","business associate","privacy officer","security officer","risk assessment","compliance"]},
+  {l:"Documents",h:"#billing/setup/documents",w:["documents","document","uploads","w-9","w9","paperwork","supporting documents"]},
+  {l:"Referrals",h:"#referrals",w:["referrals","referral page","sent to me"]},
+  {l:"Messages",h:"#messages",w:["messages","inbox","conversations","chats"]},
+  {l:"Network",h:"#network",w:["network","directory","doctors","colleagues","find a doctor"]}
+];
+const CARC={"CO-4":"The procedure code doesn’t match the modifier, or a required modifier is missing.","CO-11":"The diagnosis doesn’t support the procedure that was billed.","CO-16":"The claim is missing information or has an error. A remark code (RARC) on the remittance says what.","CO-18":"It’s an exact duplicate of a claim the payer already has.","CO-22":"Another payer may be primary (coordination of benefits).","CO-27":"The patient’s coverage ended before the date of service.","CO-29":"The payer’s timely filing deadline has passed.","CO-45":"The charge is above your contracted or allowed amount. It’s a normal write-off, not a real denial.","CO-50":"The payer decided the service wasn’t medically necessary.","CO-96":"It’s a non-covered charge.","CO-97":"It was paid as part of another service on the same claim (bundled).","CO-109":"This payer doesn’t cover it. Send it to the right payer or contractor.","CO-167":"The diagnosis isn’t covered.","CO-197":"Prior authorization or pre-certification was missing.","CO-204":"The service isn’t covered under the patient’s current benefit plan.","CO-252":"The payer needs an attachment or more documentation.","PR-1":"It went toward the patient’s deductible, so the patient owes it.","PR-2":"It’s the patient’s coinsurance.","PR-3":"It’s the patient’s co-pay.","PR-204":"The patient’s plan doesn’t cover it. The patient may owe it if they agreed in advance.","OA-23":"It was adjusted because of what another payer already paid."};
+const GROUPS={CO:"CO means contractual obligation: you can’t bill the patient for it.",PR:"PR means patient responsibility: the patient owes it.",OA:"OA means other adjustment.",PI:"PI means a payer-initiated reduction."};
+const FAQ=[
+  {k:["deductible vs","copay vs","co-pay vs","deductible and copay","deductible and co-pay","difference between","cost sharing","cost-sharing"],a:'<p><b>Deductible:</b> what the patient pays each plan year before insurance starts paying (preventive care is usually exempt).</p><p><b>Co-pay:</b> a flat fee per visit, like $30, usually collected at check-in.</p><p><b>Coinsurance:</b> the patient’s percentage after the deductible, like 20%.</p><p><b>Out-of-pocket max:</b> once they reach it, the plan pays 100% of covered in-network care for the rest of the year.</p>',go:["See a patient’s benefits","#billing/patients"]},
+  {k:["deductible","deductibles"],a:'<p>A deductible is what the patient pays each plan year before their insurance starts sharing costs. With a $1,500 deductible and $900 met, the next $600 of covered care is on the patient.</p><p>Each patient’s page shows how much is met, and the estimate box works out what they’ll owe.</p>',go:["Open patients","#billing/patients"]},
+  {k:["copay","co-pay","copays","co-pays","copayment"],a:'<p>A co-pay is a flat amount per visit, like $30, set by the plan. Collect it at check-in. Uncollected co-pays are one of the most common reasons small balances pile up.</p>',go:["Open patients","#billing/patients"]},
+  {k:["coinsurance","co-insurance"],a:'<p>Coinsurance is the patient’s share as a percentage, once the deductible is met. With 20% coinsurance on a $100 allowed amount, the patient owes $20 and the plan pays $80.</p>'},
+  {k:["out of pocket","out-of-pocket","oop max","maximum out of pocket"],a:'<p>The out-of-pocket max caps what a patient pays in a plan year for covered in-network care. After that, the plan pays 100%. Original Medicare has no out-of-pocket max.</p>'},
+  {k:["eligibility","verify insurance","verification","270","271","verified insurance","check insurance","insurance check","benefits check"],a:'<p>An eligibility check asks the payer, before the visit, whether coverage is active and what the patient will owe. Phoenix sends a 270 request through your clearinghouse and gets a 271 response back in seconds.</p><p>It tells you: active or not, in or out of network, the deductible and how much is met, co-pay, coinsurance, visit limits, and whether prior auth or a referral is needed. Check every patient before every visit. Plans change more often than people think.</p>',go:["Check a patient","#billing/patients"]},
+  {k:["prior auth","prior authorization","preauthorization","pre-authorization","precertification","pre-cert","authorization"],a:'<p>Prior authorization is the payer’s approval before a service. Without it, the claim comes back as CO-197. Record the auth number, how many visits it covers and when it expires on the patient’s page. Mesa checks for it before every claim goes out.</p>',go:["Open patients","#billing/patients"]},
+  {k:["timely filing","filing limit","filing deadline","deadline to file","how long do i have"],a:"@timely",go:["See payer rules","#billing/setup/payers"]},
+  {k:["clearinghouse","clearing house","edi"],a:'<p>A clearinghouse sits between Phoenix and the payers. It checks claims for errors, sends them as 837P files, and brings back acknowledgments (999, 277CA), claim status (277) and payment files (835 ERAs). It also runs the 270/271 eligibility checks.</p>',go:["Clearinghouse settings","#billing/setup/clearinghouse"]},
+  {k:["era","eft","835","remittance","direct deposit","eob","explanation of benefits"],a:'<p><b>ERA (835):</b> the electronic version of the payer’s explanation of payment. Phoenix posts it automatically.</p><p><b>EFT:</b> direct deposit of the payment. You enroll with each payer, and many use CAQH EnrollHub. With both on, payments arrive faster and post without paper.</p>',go:["Payment enrollment","#billing/setup/clearinghouse"]},
+  {k:["837","837p","cms-1500","cms 1500","1500 form","claim form"],a:'<p>The 837P is the electronic professional claim, the digital twin of the paper CMS-1500 form. It carries the patient, insurance, provider NPIs, CPT and ICD-10 codes and charges.</p>'},
+  {k:["clean claim","first pass","first-pass","clean claim rate"],a:'<p>The clean claim rate is the share of claims paid on the first try, with no rework. Above 95% is strong. The claim agents exist to push it higher by catching problems before a claim leaves.</p>',go:["Meet the agents","#billing/agents"]},
+  {k:["days in a/r","a/r","accounts receivable","ar days","days in ar"],a:'<p>Days in A/R is the average time between a visit and getting paid. Under 30 days is healthy for most practices. Open A/R is the money still waiting on insurance right now.</p>',go:["Billing overview","#billing"]},
+  {k:["appeal","appeals","denied claim","denial","denials","rarc","why was my claim denied"],a:'<p>When a payer denies a claim, the remittance carries a reason code (CARC), like CO-197. CO codes can’t be billed to the patient; PR codes can.</p><p>On the hub, '+'Ember ranks every denial, Juniper pulls the payer’s rules, Canyon drafts the appeal and Quartz checks it. You approve it, and Maria sends it.</p>',go:["Work my denials","#billing/agents"]},
+  {k:["credentialing","get credentialed","in network","in-network","take insurance","accept insurance","paneled","join a network","become a provider"],a:'<p>Credentialing gets a provider in network with a payer. Plan on 60 to 120 days per payer, sometimes longer. You’ll need: an NPI, an active Arizona license, malpractice insurance, a complete CAQH profile, a W-9 and practice details. Medicare enrollment runs through PECOS (CMS-855I for the provider, 855B for the group).</p><p>Phoenix can start with the plans your referrals carry most.</p>',go:["Providers and credentials","#billing/setup/providers"],btn:{l:"Ask Maria about credentialing",a:"service",s:"Credentialing"}},
+  {k:["caqh","proview","attest","attestation"],a:'<p>CAQH ProView is the shared profile most commercial payers use for credentialing. Keep documents current and re-attest every 120 days, or payers can pause your credentialing.</p>',go:["Provider credentials","#billing/setup/providers"]},
+  {k:["npi","type 1","type 2","national provider identifier"],a:'<p>An NPI is a 10-digit ID. <b>Type 1</b> belongs to the individual provider (the rendering provider, box 24J). <b>Type 2</b> belongs to the practice (the billing provider, box 33a). Group practices bill with both.</p>',go:["Practice details","#billing/setup/practice"]},
+  {k:["taxonomy"],a:'<p>A taxonomy code describes the provider’s specialty on claims, for example 111N00000X for chiropractors or 207Q00000X for family medicine. It has to match what the payer has on file.</p>'},
+  {k:["superbill","superbills","out of network claim","out-of-network reimbursement"],a:'<p>A superbill is an itemized receipt for a paid visit: CPT and ICD-10 codes, the provider’s NPI and tax ID, and what the patient paid. Patients send it to their insurer to ask for out-of-network reimbursement. When the claim agents see a self-pay visit, Mesa makes one automatically.</p>',go:["Run the claim agents","#billing/agents"]},
+  {k:["good faith estimate","gfe","no surprises act","surprise billing"],a:'<p>Under the No Surprises Act, uninsured and self-pay patients get a Good Faith Estimate before care. If the visit is booked at least 3 business days ahead, give it within 1 business day; if at least 10 business days ahead, within 3 business days. If the bill ends up $400 or more above the estimate, the patient can dispute it.</p>'},
+  {k:["abn","advance beneficiary notice","ga modifier","gz modifier","gy modifier"],a:'<p>An ABN (form CMS-R-131) warns a Medicare patient, before the service, that Medicare may not pay, so they can choose and agree to pay. Add <b>GA</b> when you have a signed ABN, <b>GZ</b> when you expect a denial and have none. For services Medicare never covers from a chiropractor, use <b>GY</b>.</p>'},
+  {k:["medicare chiropractic","medicare chiro","at modifier","maintenance care","medicare cover chiropractic","subluxation"],a:'<p>Medicare pays chiropractors only for spinal manipulation, CPT 98940–98942, with the AT modifier for active (not maintenance) treatment and a subluxation diagnosis (M99.01–M99.05) listed first. Exams, X-rays and therapies from a chiropractor aren’t covered: bill them with GY, and the patient pays. Agave applies these rules automatically.</p>'},
+  {k:["opt out","opt-out","opted out"],a:'<p>Chiropractors can’t opt out of Medicare. To be paid for Medicare patients’ spinal manipulation, a chiropractor enrolls as participating or non-participating. Non-participating providers can charge up to 115% of the non-participating fee schedule amount (the limiting charge).</p>'},
+  {k:["secondary insurance","secondary","coordination of benefits","cob","birthday rule","two insurances","primary insurance","msp","medicare secondary"],a:'<p>When a patient has two plans, coordination of benefits decides who pays first. For children on both parents’ plans, the <b>birthday rule</b> applies: the parent whose birthday comes first in the year is primary. For Medicare patients, fill out the Medicare Secondary Payer questionnaire. The secondary plan gets the claim after the primary’s ERA posts.</p>',go:["Open patients","#billing/patients"]},
+  {k:["hipaa","baa","business associate","phi","risk assessment","privacy rule","security rule"],a:'<p>You need a business associate agreement (BAA) with every vendor that handles patient information for you: Phoenix, your EHR, clearinghouse, text-to-pay and cloud storage. HIPAA also expects a security risk assessment (do one at least once a year), staff training, a privacy officer and a security officer.</p>',go:["HIPAA and BAAs","#billing/setup/hipaa"]},
+  {k:["hsa","fsa","health savings"],a:'<p>Patients can pay for qualified medical care with HSA or FSA cards, including chiropractic care. Take them like any debit card, and give a receipt or superbill.</p>'},
+  {k:["place of service","pos code","pos 11","telehealth"],a:'<p>The place of service code tells the payer where care happened: 11 for an office, 02 for telehealth outside the patient’s home, 10 for telehealth in the patient’s home. A wrong POS changes the payment rate or triggers a denial.</p>',go:["Practice details","#billing/setup/practice"]},
+  {k:["auto accident","car accident","workers comp","workers’ comp","workers' comp","work injury","personal injury","medpay","lien"],a:'<p>For accident care, record the accident type, date and state, and the claim number. Arizona doesn’t require personal injury protection (PIP) on auto policies, so visits are usually billed to MedPay (if the patient has it), their health plan, or the at-fault driver’s insurer, sometimes under a lien. Work injuries go to the employer’s workers’ comp carrier with the claim number.</p>',go:["Open patients","#billing/patients"]},
+  {k:["overpayment","refund","credit balance"],a:'<p>When a payer or patient pays too much, it becomes a credit balance. Medicare and AHCCCS overpayments must be returned within 60 days of finding them. Set your refund timing in the payment workflow.</p>',go:["Payment workflow","#billing/setup/payments"]},
+  {k:["estimate","patient owe","patient responsibility","how much will","cost estimate","patient pay"],a:'<p>Open a patient and use the estimate box. It takes their verified deductible, co-pay, coinsurance and out-of-pocket max and works out what they’ll owe for a given charge.</p>',go:["Open patients","#billing/patients"]},
+  {k:["modifier 25","modifier 59","modifier","modifiers"],a:'<p>Modifiers add detail to a CPT code. <b>25</b>: a separate, significant exam on the same day as a procedure. <b>59</b> (or XE/XS/XP/XU): a distinct service that would normally be bundled. <b>AT</b>: active chiropractic treatment for Medicare. Agave adds the common ones for you.</p>'},
+  {k:["cpt","icd-10","icd 10","diagnosis code","procedure code","hcpcs"],a:'<p><b>CPT/HCPCS codes</b> say what you did (for example 98941, a 3–4 region adjustment). <b>ICD-10 codes</b> say why (for example M54.50, low back pain). The diagnosis has to support the service, or the claim comes back as CO-11. Type any code here and I’ll tell you what it is.</p>'},
+  {k:["is this real","real data","where is my data","my data","demo data","stored"],a:'<p>This is a demo. Every name, NPI, patient and dollar amount is a placeholder, and everything you enter stays in this browser. Don’t enter real patient information.</p>'},
+  {k:["phoenix services","what does phoenix do","pricing","price","cost of phoenix","how much does phoenix"],a:'<p>Phoenix handles billing end to end: eligibility checks, claims, denials and appeals, payment posting, patient statements, credentialing and HIPAA check-ups. Pricing isn’t in this demo. Maria can walk you through it.</p>',btn:{l:"Message Maria",a:"msg-doc",id:"phx"}},
+  {k:["how do referrals work","referral network","referrals work"],a:'<p>Send a patient to any doctor on the hub, with their coverage and a note. You can follow it from Sent to Accepted, Booked and Seen, and thank the doctor when it’s done. Phoenix adds you as the referring provider on the claim.</p>',go:["Open referrals","#referrals"]}
+];
+function hasWord(t,w){return new RegExp("(^|[^a-z0-9])"+w.replace(/[.*+?^${}()|[\]\\\/]/g,"\\$&")+"(s|es)?([^a-z0-9]|$)").test(t);}
+function defaultChips(){const cash=me().pay==="cash";return ["What needs my attention?","What are the agents doing?",cash?"What is a superbill?":"Work my denials","Add a patient",cash?"Should I take insurance?":"Who needs an insurance check?","What does CO-197 mean?","Deductible vs. co-pay","Timely filing limits","Take me to credentials","Message Maria"];}
+function navMatch(t){let best=null,bl=0;NAVT.forEach(n=>n.w.forEach(w=>{if(hasWord(t,w)&&w.length>bl){best=n;bl=w.length;}}));return best;}
+function faqMatch(t){let best=null,bs=0;FAQ.forEach(f=>{let s=0;f.k.forEach(w=>{if(hasWord(t,w))s+=w.split(/\s+/).length*2+1;});if(s>bs){bs=s;best=f;}});return bs>=3?best:null;}
+function patientMatch(t){return patientsOf().find(p=>{const f=(p.demo.first||"").toLowerCase();return f.length>=3&&hasWord(t,f);});}
+function botAnswer(raw){
+  const t=" "+raw.toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g," ").trim()+" ",d=me(),cash=d.pay==="cash",b=billing(d),words=t.trim().split(" ").length;
+  const navVerb=/\b(go|open|show me|take me|bring me|navigate|jump|where is|where's|where do i|where can i|get me to|view)\b/.test(t);
+  if(/^ (hi|hello|hey|help|menu|what can you do|start|good (morning|afternoon|evening))\b/.test(t)&&words<=6)return {html:'<p>Hi '+esc(d.first)+'! I can answer billing questions in plain English, tell you what the agents are doing, or take you anywhere in the hub. Try one of these.</p>',chips:defaultChips()};
+  let m=t.match(/\b(co|pr|oa|pi)\s?-?\s?(\d{1,3})\b/);
+  if(!m&&/\b(denial|carc|reason|adjustment) code\b/.test(t)){const x=t.match(/\b(\d{1,3})\b/);if(x)m=[0,"co",x[1]];}
+  if(m){const code=(m[1]+"-"+m[2]).toUpperCase(),txt=CARC[code],rule=(practiceOf().denialRules||[]).find(r=>r.code===code);return {html:'<p><b>'+code+'</b>: '+(txt?esc(txt):"That code isn’t in my guide yet.")+'</p><p>'+GROUPS[m[1].toUpperCase()]+'</p>'+(rule?'<p><b>Your workflow:</b> '+esc(rule.owner)+', '+(n0(rule.days)?"within "+rule.days+" days":"same day")+'. '+esc(rule.action)+'</p>':''),btns:[{l:"Denial workflow",h:"#billing/setup/denials"}].concat(cash?[]:[{l:"Work my denials",a:"agent-denials"}]),chips:["What does CO-16 mean?","What does PR-1 mean?","How do appeals work?"]};}
+  m=t.match(/\b(s\d{4}|g\d{4}|\d{5})\b/i);
+  if(m&&CPT[m[1].toUpperCase()]){const c=m[1].toUpperCase();let extra="";if(/^9894[012]$/.test(c))extra='<p>For Medicare, add the AT modifier for active treatment and list a subluxation diagnosis (M99.01–M99.05) first.</p>';if(c==="S8948")extra='<p>Most plans don’t cover laser therapy. Collect from the patient, and give self-pay patients a Good Faith Estimate.</p>';return {html:'<p><b>CPT '+c+'</b>: '+esc(CPT[c])+'.</p>'+extra,btns:[{l:"Check a claim with these codes",h:"#billing/agents"}]};}
+  m=t.match(/\b([a-tv-z]\d{2}\.[0-9a-z]{1,4})\b/i);
+  if(m){const c=m[1].toUpperCase();return {html:ICD[c]?'<p><b>ICD-10 '+c+'</b>: '+esc(ICD[c])+'.</p>':'<p>I don’t have '+esc(c)+' in my guide. Maria’s coders can look it up.</p>',btns:ICD[c]?[]:[{l:"Ask Maria",a:"bot-maria",q:raw}]};}
+  if(/\b(add|new|register|create|enter)\b.*\bpatient/.test(t))return {html:'<p>Opening a new patient form. Start with their name, date of birth and insurance card. You can check coverage on the next screen.</p>',go:"#billing/patient/new"};
+  if(/\b(check|verify|run|confirm)\b.*\b(eligibility|insurance|coverage|benefits)\b/.test(t)){const p=patientMatch(t);if(p&&p.ins1.payer&&p.ins1.payer!=="Self-pay")return {html:'<p>Checking '+esc(ptName(p))+'’s '+esc(payerName(p.ins1.payer))+' coverage now. I’ll show the results on their page.</p>',go:"#billing/patient/"+p.id,run:()=>startElig(p.id)};const stale=patientsOf().filter(x=>x.ins1.payer&&x.ins1.payer!=="Self-pay"&&eligStale(x));return {html:'<p>'+(stale.length?stale.length+' patient'+(stale.length>1?"s need":" needs")+' an insurance check: '+esc(list(stale.map(ptName)))+'. I can check all of them at once.':'Everyone with insurance has been checked in the last 30 days.')+'</p>',btns:(stale.length?[{l:"Check all of them",a:"elig-all"}]:[]).concat([{l:"Open patients",h:"#billing/patients"}])};}
+  if(/\b(work|fix|appeal|handle|run)\b.*\bdenials?\b|\bdraft (an )?appeal/.test(t)){if(cash)return {html:'<p>You’re cash-pay, so there are no insurance denials to work.</p>',btns:[{l:"Meet the agents",h:"#billing/agents"}]};const n=denialTargets().length;return n?{html:'<p>Starting the denial agents on '+n+' open denial'+(n>1?"s":"")+'. Ember ranks them, Juniper pulls the payer rules, Canyon drafts the appeal and Quartz checks it. I’ll tell you when it’s ready to approve.</p>',run:()=>startDenialRun()}:{html:'<p>No open denials right now.</p>'};}
+  if(/\b(run|check|scrub|send)\b.*\bclaim/.test(t)||/\bpre-?flight\b/.test(t)){const p=patientMatch(t);if(p){ui.agP=p.id;return {html:'<p>Opening the claim agents for '+esc(ptName(p))+'. Confirm the codes and press Run.</p>',go:"#billing/agents"};}return {html:'<p>Opening the claim agents. Pick a patient, enter the codes and press Run. Sage, Agave and Mesa check it in a few seconds.</p>',go:"#billing/agents"};}
+  if(/\bagents?\b.*\b(doing|status|up to|working|busy)\b|\bwhat are the agents\b|\bagent status\b/.test(t)){const ag=agOf(),run=ag.runs[0];if(AG.running&&run){const cur=run.steps.find(s=>s.state==="work"),a=cur&&agent(cur.k);return {html:'<p>They’re working on '+(run.type==="claim"?"a claim":"a denial")+' for '+esc(run.patient)+' right now'+(a?'. <b>'+a.n+'</b> is on step '+(run.steps.indexOf(cur)+1)+': '+a.role.toLowerCase():"")+'.</p>',btns:[{l:"Watch them",h:"#billing/agents"}]};}if(run)return {html:'<p>All seven agents are idle. The last run was '+(run.type==="claim"?"a claim":"a denial")+' for '+esc(run.patient)+' '+ago(run.created)+': <b>'+esc(run.result.title)+'</b>.</p>',btns:[{l:"See it",h:"#billing/agents"}].concat(cash?[]:[{l:"Work my denials",a:"agent-denials"}])};return {html:'<p>All seven agents are idle and ready. Sage, Agave and Mesa check claims before they go. Ember, Juniper, Canyon and Quartz work denials. I watch all of them.</p>',btns:[{l:"Meet the agents",h:"#billing/agents"}].concat(cash?[]:[{l:"Work my denials",a:"agent-denials"}])};}
+  if(/\b(send|make|create|new|start)\b.*\breferral\b|\brefer (a |my )?patient\b|\bsend (a|my) patient\b/.test(t))return {html:'<p>Opening a new referral. Pick the doctor, add the patient’s initials and coverage, and send it.</p>',run:()=>openReferral("")};
+  if(/\b(message|text|email|contact|talk to|ask|call|chat with)\b.*\b(maria|specialist|billing team|phoenix team|billing person)\b/.test(t)||/^ message maria $/.test(t))return {html:'<p>Opening your conversation with Maria. She usually replies within the hour.</p>',run:()=>{const th=threadWith("phx",true);ui.thread=th.id;th.read=th.read||{};th.read[S.me]=Date.now();save();if(route()!=="messages")location.hash="#messages";else render();}};
+  if(/\b(add|new)\b.*\bprovider\b/.test(t))return {html:'<p>Opening the provider form in Practice setup.</p>',go:"#billing/setup/providers",run:()=>openListModal("providers",-1)};
+  if(/\b(add|invite)\b.*\b(doctor|colleague)\b/.test(t))return {html:'<p>Opening the form to add a doctor to the hub.</p>',run:()=>openJoin()};
+  if(/\b(upload|attach|add)\b.*\b(document|file|card|w-?9|license)/.test(t)){const p=patientMatch(t);return p?{html:'<p>Opening '+esc(ptName(p))+'’s page. Supporting documents are near the bottom.</p>',go:"#billing/patient/"+p.id}:{html:'<p>Practice paperwork lives in Practice setup, under Documents. Patient documents, like insurance cards, are on each patient’s page.</p>',go:"#billing/setup/documents"};}
+  if(/\b(reset|start over|restart)\b.*\bdemo\b|\bstart the demo over\b/.test(t))return {html:'<p>That restores all the sample data and clears your changes. Are you sure?</p>',btns:[{l:"Yes, start over",a:"reset"}]};
+  if(/\b(switch|change|view as|see as|log in as|be)\b.*\b(doctor|persona|account|chiropractor|carter|ruiz)\b/.test(t))return {html:'<p>Use the menu with your name at the top right and pick any doctor under “See the hub as”. Try Dr. Alex Carter to see the cash-pay chiropractor’s view.</p>'};
+  if(/\b(what|anything).*\b(need|waiting).*\b(me|attention|do)\b|\bto-?do\b|\bwhat should i\b|\bcatch me up\b|\bmy day\b|\bsummary\b|\battention\b/.test(t)){
+    const pend=inbound().filter(r=>r.status==="pending").length,unread=unreadThreads().length,iss=openIssues(b).length,pts=patientsOf().filter(p=>blocking(p).length).length,sp=Math.round(setupProgress()*100),cred=(practiceOf().providers||[]).flatMap(credAlerts).length,items=[],btns=[];
+    if(pend){items.push(pend+" new patient referral"+(pend>1?"s":""));btns.push({l:"Referrals",h:"#referrals"});}
+    if(unread){items.push(unread+" unread conversation"+(unread>1?"s":""));btns.push({l:"Messages",h:"#messages"});}
+    if(iss){items.push(b.cash?iss+" open patient balance"+(iss>1?"s":""):iss+" denied claim"+(iss>1?"s":"")+" ("+usd(b.issues.filter(x=>!S.fixed[x.id]).reduce((a,x)=>a+x.amount,0))+")");btns.push(b.cash?{l:"Billing",h:"#billing"}:{l:"Work my denials",a:"agent-denials"});}
+    if(pts){items.push(pts+" patient"+(pts>1?"s need":" needs")+" something before their visit");btns.push({l:"Patients",h:"#billing/patients"});}
+    if(cred){items.push(cred+" credential"+(cred>1?"s":"")+" coming due");btns.push({l:"Credentials",h:"#billing/setup/providers"});}
+    if(sp<100){items.push("Practice setup is "+sp+"% done");btns.push({l:"Continue setup",h:"#billing/setup"});}
+    return {html:items.length?'<p>Here’s what’s waiting on you:</p><ul>'+items.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>':'<p>You’re all caught up. Nothing is waiting on you.</p>',btns:btns.slice(0,4)};
+  }
+  if(/\b(how much|collected|collections|revenue|money in|made this month|earned|income)\b/.test(t)&&!/\bphoenix\b/.test(t))return {html:'<p>You’ve collected <b>'+usd(b.cur)+'</b> so far in '+new Date().toLocaleDateString("en-US",{month:"long"})+', '+(b.cur>=b.prevSame?"up ":"down ")+usd(Math.abs(b.cur-b.prevSame))+' from this point last month.</p>'+(b.cash?'<p>Patients still owe '+usd(b.outstanding)+' across open balances.</p>':'<p>Open A/R is '+usd(b.waiting)+', and you’re getting paid in about '+b.ar+' days on average. The clean claim rate is '+b.clean+'%.</p>'),btns:[{l:"Billing overview",h:"#billing"}]};
+  if(/\b(which|what|show|list|any|my)\b.*\b(denied|denials|rejected|rejections)\b/.test(t)&&!/\bwhat (is|are) (a )?denials?\b/.test(t)){const open=denialTargets();return {html:cash?'<p>No insurance denials. You’re cash-pay.</p>':open.length?'<p>'+open.length+' open denial'+(open.length>1?"s":"")+':</p><ul>'+open.map(x=>'<li>'+esc(payerName(x.payer))+' · <b>'+x.carc+'</b> '+esc(x.carcText)+' · '+usd(x.amount)+' · '+esc(x.patient)+'</li>').join("")+'</ul>':'<p>No open denials. Nice work.</p>',btns:open.length?[{l:"Let the agents work them",a:"agent-denials"}]:[]};}
+  if(/\b(expir|renew|due)\w*/.test(t)&&/\b(credential|license|caqh|malpractice|dea|expir)\w*/.test(t)){const al=(practiceOf().providers||[]).flatMap(p=>credAlerts(p).map(a=>(p.name||"Provider")+": "+a.t));return {html:al.length?'<ul>'+al.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>':'<p>Nothing is expiring in the next 90 days.</p>',btns:[{l:"Providers and credentials",h:"#billing/setup/providers"}]};}
+  if(/\b(setup|onboarding)\b.*\b(progress|done|left|complete|finished|status)\b|\bhow (far|complete)\b/.test(t)){const p=practiceOf(),lows=setupSections().map(s=>[s,Math.round(secProgress(s,p)*100)]).filter(x=>x[1]<100);return {html:'<p>Practice setup is <b>'+Math.round(setupProgress()*100)+'%</b> done.</p>'+(lows.length?'<ul>'+lows.map(([s,v])=>'<li>'+esc(s.title)+': '+v+'%</li>').join("")+'</ul>':''),btns:lows.length?[{l:"Continue with "+lows[0][0].title,h:"#billing/setup/"+lows[0][0].id}]:[]};}
+  if(/\b(who|which)\b.*\b(patients?|needs?)\b|\bunverified\b|\bnot (been )?checked\b/.test(t)){const ps=patientsOf().map(p=>[p,blocking(p)]).filter(x=>x[1].length);return {html:ps.length?'<ul>'+ps.map(([p,bl])=>'<li><b>'+esc(ptName(p))+'</b>: '+esc(bl[0].t.toLowerCase())+'</li>').join("")+'</ul>':'<p>Every patient is ready to bill.</p>',btns:[{l:"Open patients",h:"#billing/patients"}]};}
+  if(/\b(pending|new) referrals?\b|\bwho sent me\b/.test(t)){const pend=inbound().filter(r=>r.status==="pending");return {html:pend.length?'<ul>'+pend.map(r=>'<li>'+esc(short(doc(r.from)))+' sent '+esc(r.patient)+': '+esc(r.reason)+'</li>').join("")+'</ul>':'<p>No new referrals waiting.</p>',btns:[{l:"Referrals",h:"#referrals"}]};}
+  if(/\bunread\b|\bnew messages?\b/.test(t)){const u=unreadThreads();return {html:u.length?'<p>Unread from '+esc(list(u.map(x=>full(other(x)))))+'.</p>':'<p>No unread messages.</p>',btns:[{l:"Messages",h:"#messages"}]};}
+  if(/\bshould i (take|accept) insurance\b/.test(t))return {html:'<p>'+esc(insuranceDemand(d))+' Taking a few plans can bring in more of those patients, but it adds credentialing (60–120 days per payer), contracted rates and claims work. A middle path is to stay cash-pay and give every insured patient a superbill. Maria can run the numbers for your practice.</p>',btns:[{l:"Ask Maria about credentialing",a:"service",s:"Credentialing"},{l:"What is a superbill?",a:"bot-ask",q:"What is a superbill?"}]};
+  const nav=navMatch(t),faq=faqMatch(t),isQ=/^ (what|whats|what's|how|why|when|which|explain|define|does|do|is|are|can|should|tell me)\b/.test(t)||t.includes("?");
+  if(nav&&(navVerb||!faq))return {html:'<p>Taking you to <b>'+esc(nav.l)+'</b>.</p>',go:nav.h};
+  if(faq){let a=faq.a;if(a==="@timely"){const rules=practiceOf().payerRules||[];a='<p>Timely filing is the payer’s deadline to receive a claim, counted from the date of service. Miss it and the claim is denied as CO-29, and in network you usually can’t bill the patient. Your payers:</p><ul>'+rules.map(r=>'<li>'+esc(payerName(r.payer))+': '+(r.timely?r.timely+" days":"check contract")+'</li>').join("")+'</ul><p class="hint" style="margin-top:6px">Sample values. Confirm them against your contracts.</p>';}return {html:a,btns:(faq.go?[{l:faq.go[0],h:faq.go[1]}]:[]).concat(faq.btn?[faq.btn]:[])};}
+  const p=patientMatch(t);if(p)return {html:'<p>Opening <b>'+esc(ptName(p))+'</b>.</p>',go:"#billing/patient/"+p.id};
+  return {html:'<p>I don’t have a good answer for that yet. I can send your question to Maria, your billing specialist, or you can try one of these.</p>',btns:[{l:"Ask Maria",a:"bot-maria",q:raw}],chips:defaultChips()};
+}
+function botBtn(b){return b.h?'<button class="btn sm soft" type="button" data-action="bot-go" data-h="'+esc(b.h)+'">'+esc(b.l)+'</button>':'<button class="btn sm soft" type="button" data-action="'+esc(b.a)+'"'+(b.id?' data-id="'+esc(b.id)+'"':'')+(b.s?' data-s="'+esc(b.s)+'"':'')+(b.q?' data-q="'+esc(b.q)+'"':'')+'>'+esc(b.l)+'</button>';}
+function botLogHtml(){return BOT.log.map(m=>m.me?'<div class="bm me">'+esc(m.text)+'</div>':m.note?'<div class="bm note">'+m.html+'</div>':'<div class="bm">'+m.html+(m.btns&&m.btns.length?'<div class="acts">'+m.btns.map(botBtn).join("")+'</div>':'')+'</div>').join("")+(BOT.busy?'<div class="bm"><span class="typing" style="padding:0"><i></i><i></i><i></i></span></div>':'');}
+function renderBot(){
+  const lg=$("#botLog");if(lg){lg.innerHTML=botLogHtml();lg.scrollTop=lg.scrollHeight;}
+  const last=[...BOT.log].reverse().find(m=>m.chips),chips=(last&&last.chips)||defaultChips();
+  const c=$("#botChips");if(c)c.innerHTML=chips.map(q=>'<button class="chip" type="button" data-action="bot-ask" data-q="'+esc(q)+'">'+esc(q)+'</button>').join("");
+  const dot=$("#botDot");if(dot)dot.textContent=BOT.unread&&!BOT.open?String(BOT.unread):"";
+  const sub=$("#botSub");if(sub)sub.textContent=AG.running?"Watching the agents work…":"Watching everything · ask anything";
+}
+function botHello(){const r=botAnswer("hi");BOT.log=[{html:r.html,chips:r.chips}];}
+function botAsk(text){
+  text=String(text||"").trim();if(!text)return;BOT.log.push({me:true,text});BOT.busy=true;renderBot();
+  setTimeout(()=>{let r;try{r=botAnswer(text);}catch(err){r={html:"<p>Sorry, something went wrong on my end. Try asking another way.</p>"};}BOT.busy=false;BOT.log.push({html:r.html,btns:r.btns||[],chips:r.chips});BOT.log=BOT.log.slice(-60);renderBot();
+    if(r.go&&location.hash!==r.go){location.hash=r.go;if(innerWidth<=560&&!r.run)setTimeout(()=>toggleBot(false),700);}
+    if(r.run){if(innerWidth<=560)toggleBot(false);setTimeout(r.run,r.go?120:0);}},420);
+}
+function agentNote(text,btns){BOT.log.push({html:'<p><b>Update:</b> '+esc(text)+'</p>',btns:btns||[]});BOT.log=BOT.log.slice(-60);if(!BOT.open)BOT.unread++;renderBot();}
+function botWatch(on){const b=$("#bot");if(b)b.classList.toggle("busy",!!on);renderBot();}
+function toggleBot(open){
+  BOT.open=open==null?!BOT.open:open;const b=$("#bot"),p=$("#botPanel");
+  p.hidden=!BOT.open;b.setAttribute("aria-expanded",String(BOT.open));
+  if(BOT.open){BOT.unread=0;if(!BOT.log.length)botHello();renderBot();placePanel();setTimeout(()=>{const i=$("#botQ");if(i&&innerWidth>780)i.focus();},30);}
+  else{renderBot();b.focus({preventScroll:true});}
+}
+function placePanel(){
+  const b=$("#bot"),p=$("#botPanel");if(!BOT.open)return;
+  if(innerWidth<=560){p.style.left="";p.style.top="";return;}
+  const M=16,W=p.offsetWidth,H=p.offsetHeight,bx=b.offsetLeft,by=b.offsetTop,S0=60;
+  let left=bx+S0/2<innerWidth/2?bx:bx+S0-W;left=Math.min(Math.max(M,left),innerWidth-W-M);
+  let top=by+S0/2>innerHeight/2?by-H-12:by+S0+12;top=Math.min(Math.max(M,top),innerHeight-H-M);
+  p.style.left=left+"px";p.style.top=top+"px";
+}
+function initBot(){
+  const b=$("#bot"),SZ=60,M=16;let pos=null,drag=null,moved=false,suppress=false;
+  try{pos=JSON.parse(localStorage.getItem(BOTPOS)||"null");}catch(e){}
+  const bottomGap=()=>innerWidth<=780?96:104;
+  function place(){const maxX=innerWidth-SZ-M,maxY=innerHeight-SZ-bottomGap();const x=pos&&pos.side==="left"?M:maxX;const y=pos?pos.y*innerHeight:maxY;b.style.left=x+"px";b.style.top=Math.min(Math.max(M,y),Math.max(M,maxY))+"px";placePanel();}
+  function store(){try{localStorage.setItem(BOTPOS,JSON.stringify(pos));}catch(e){}}
+  b.addEventListener("pointerdown",e=>{if(e.button>0)return;drag={sx:e.clientX,sy:e.clientY,ox:b.offsetLeft,oy:b.offsetTop};moved=false;try{b.setPointerCapture(e.pointerId);}catch(_){}});
+  b.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;if(!moved&&Math.hypot(dx,dy)<6)return;moved=true;b.classList.add("dragging");b.classList.remove("snap");b.style.left=Math.min(Math.max(4,drag.ox+dx),innerWidth-SZ-4)+"px";b.style.top=Math.min(Math.max(4,drag.oy+dy),innerHeight-SZ-4)+"px";placePanel();});
+  const end=()=>{if(!drag)return;drag=null;b.classList.remove("dragging");if(moved){pos={side:b.offsetLeft+SZ/2<innerWidth/2?"left":"right",y:b.offsetTop/innerHeight};store();b.classList.add("snap");place();setTimeout(()=>b.classList.remove("snap"),320);suppress=true;}};
+  b.addEventListener("pointerup",end);b.addEventListener("pointercancel",end);
+  b.addEventListener("click",()=>{if(suppress){suppress=false;return;}toggleBot();});
+  b.addEventListener("keydown",e=>{const k=e.key;if(!/^Arrow/.test(k))return;e.preventDefault();pos=pos||{side:"right",y:b.offsetTop/innerHeight};if(k==="ArrowLeft")pos.side="left";if(k==="ArrowRight")pos.side="right";if(k==="ArrowUp")pos.y=Math.max(0,(b.offsetTop-48)/innerHeight);if(k==="ArrowDown")pos.y=(b.offsetTop+48)/innerHeight;store();place();});
+  window.addEventListener("resize",place);
+  $("#botPanel").innerHTML='<div class="bot-h"><span class="bot-av">'+I.spark+'</span><div class="who"><b>Ask Phoenix</b><small id="botSub">Watching everything · ask anything</small></div><button class="icon-btn" type="button" data-action="bot-close" aria-label="Close Ask Phoenix">'+I.x+'</button></div><div class="bot-log" id="botLog" aria-live="polite"></div><div class="bot-chips" id="botChips"></div><form class="bot-form" data-form="bot"><input class="input" id="botQ" name="q" autocomplete="off" placeholder="Ask a question or say where to go" aria-label="Ask Phoenix a question"><button class="btn primary" type="submit" aria-label="Send">'+I.send+'</button></form><div class="bot-foot">Answers come from Phoenix’s built-in billing guide and your hub data.</div>';
+  place();renderBot();
+}
 
 /* ---------- Chrome ---------- */
 function renderChrome(){
@@ -586,6 +1526,7 @@ function viewHome(){
   pend.forEach(r=>{const f=doc(r.from);todos+='<div class="todo">'+av(f)+'<div class="body"><p><b>'+esc(short(f))+'</b> would like you to see <b>'+esc(r.patient)+'</b>, '+r.age+r.sex+'</p><div class="meta">'+esc(r.reason)+' · '+esc(payerName(r.coverage))+' · '+ago(r.created)+'</div>'+(r.note?'<div class="meta" style="font-style:italic;margin-top:4px">“'+esc(r.note)+'”</div>':'')+'<div class="acts"><button class="btn sm primary" data-action="ref-accept" data-id="'+r.id+'">Accept patient</button><button class="btn sm" data-action="ref-decline" data-id="'+r.id+'">Can’t take them</button></div></div></div>';});
   unread.forEach(t=>{const o=other(t),l=last(t);todos+='<div class="todo">'+av(o)+'<div class="body"><p><b>'+esc(full(o))+'</b> sent you a message</p><div class="meta">“'+esc(l.text.length>120?l.text.slice(0,120)+"…":l.text)+'” · '+ago(l.ts)+'</div><div class="acts"><button class="btn sm" data-action="open-thread" data-id="'+t.id+'">Reply</button></div></div></div>';});
   issues.slice(0,2).forEach(x=>{todos+=b.cash?'<div class="todo"><span class="ic money">'+I.bill+'</span><div class="body"><p><b>'+esc(x.patient)+'</b> still owes '+usd(x.amount)+'</p><div class="meta">'+esc(x.visit)+' · since '+x.due+'</div><div class="acts"><button class="btn sm" data-action="remind" data-id="'+x.id+'">Text them a payment link</button></div></div></div>':'<div class="todo"><span class="ic money">'+I.alert+'</span><div class="body"><p><b>'+esc(payerName(x.payer))+'</b> denied a '+usd(x.amount)+' claim ('+x.carc+')</p><div class="meta">'+esc(x.problem)+'</div><div class="acts"><button class="btn sm" data-action="fix" data-id="'+x.id+'">Help Maria fix it</button></div></div></div>';});
+  if(!b.cash){const nc=patientsOf().filter(p=>p.ins1.payer&&p.ins1.payer!=="Self-pay"&&blocking(p).length).length;if(nc)todos+='<div class="todo"><span class="ic">'+I.shield+'</span><div class="body"><p><b>'+nc+' patient'+(nc>1?"s need":" needs")+'</b> something before their next visit</p><div class="meta">Insurance checks, prior auths and signatures, so claims go out clean.</div><div class="acts"><a class="btn sm" href="#billing/patients">Review patients</a></div></div></div>';}
   if(!todos) todos='<div class="empty">Nothing waiting on you right now. New patients and messages will show up here.</div>';
   const delta=b.cur-b.prevSame;
   const newest=members().filter(d=>d.id!==S.me).sort((a,b)=>b.joined-a.joined).slice(0,3);
@@ -605,6 +1546,11 @@ function bars(months){
 }
 
 function viewBilling(){
+  const hp=hashParts(),sub=hp[1]||"";
+  if(sub==="patients")return viewPatients();
+  if(sub==="patient")return viewPatient(hp[2]||"");
+  if(sub==="setup")return viewSetup(hp[2]||"practice");
+  if(sub==="agents")return viewAgents();
   const m=me(), b=billing(m), tm=team(), delta=b.cur-b.prevSame, iss=openIssues(b);
   const head='<div class="page-head"><div><span class="caps">Billing</span><h1>'+(b.cash?"Your patient payments":"Your billing at a glance")+'</h1><p>'+(b.cash?"You run a cash-pay practice, so we focus on getting patients paid up quickly and giving them superbills for their insurer.":"Maria and the Phoenix team send your claims, chase payers and post every payment. Here’s where things stand.")+'</p></div><button class="btn primary" data-action="msg-doc" data-id="phx">'+I.msg+'Ask Maria a question</button></div>';
   const hero='<div class="billing-top"><section class="card"><div class="card-h"><h3>'+(b.cash?"Collected from patients":"Collected")+' in '+new Date().toLocaleDateString("en-US",{month:"long"})+'</h3></div><div class="card-b money"><div><div class="big num">'+usd(b.cur)+'</div><div class="delta'+(delta<0?" down":"")+'">'+(delta>=0?"▲ ":"▼ ")+usd(Math.abs(delta))+' compared with this point last month</div></div>'+bars(b.months)+'</div></section>'+
@@ -621,7 +1567,9 @@ function viewBilling(){
       '<section class="card"><div class="card-h"><h3>Payments posted</h3><span class="muted" style="font-size:13.5px">From ERAs (835)</span></div><div class="card-b table-wrap"><table><thead><tr><th>Payer</th><th class="r">Claims</th><th class="r">Amount</th></tr></thead><tbody>'+b.payments.map(p=>'<tr><td><b>'+esc(payerName(p.payer))+'</b><div class="muted" style="font-size:12.5px">'+p.date+' · '+p.trace+'</div></td><td class="r num">'+p.claims+'</td><td class="r num"><b>'+usd(p.amount)+'</b></td></tr>').join("")+'</tbody></table></div></section></div>';
   }
   const services=[["Eligibility checks",I.shield,"We verify every patient’s coverage before the visit, not after the denial."],["Denial management",I.alert,"We work every denial and appeal it before the filing deadline."],["Credentialing",I.id,"Get in-network with Aetna, BCBS of AZ, UnitedHealthcare, AHCCCS plans and Medicare."],["Patient payments",I.phone,"Text-to-pay links, card on file and payment plans."],["Patient reminders",I.mail,"Postcards, birthday cards and automated recall campaigns."],["HIPAA check-up",I.shield,"A yearly review so you’re never caught off guard."],["EMR help",I.screen,"We work with any system. No switching required."],["Practice analysis",I.chart,"A free review of where money is slipping through."]];
-  return '<div class="stack">'+head+hero+facts+body+'<section><div class="page-head" style="margin-bottom:12px"><div><h2 style="font-size:20px">More ways Phoenix can help</h2><p>Everything beyond billing, in the same place. Tap one and Maria will get back to you.</p></div></div><div class="services">'+services.map(([n,ic,d])=>'<div class="service"><span class="ic">'+ic+'</span><h4>'+n+'</h4><p>'+d+'</p><button class="btn sm soft" data-action="service" data-s="'+esc(n)+'">Ask about this</button></div>').join("")+'</div></section></div>';
+  const sp=Math.round(setupProgress()*100),pts=patientsOf(),todoPts=pts.filter(p=>blocking(p).length).length;
+  const duo='<div class="duo"><section class="card"><div class="card-h"><h3>Practice setup</h3><span class="muted" style="font-size:13.5px">'+sp+'% done</span></div><div class="card-b"><div class="prog"><i style="width:'+sp+'%"></i></div><p style="font-size:14.5px">'+(sp<100?"A few details are still missing. Finishing them keeps claims from bouncing.":"Everything Phoenix needs is on file.")+'</p><div><a class="btn sm soft" href="#billing/setup">'+(sp<100?"Continue setup":"Review setup")+'</a></div></div></section><section class="card"><div class="card-h"><h3>Patients</h3><span class="muted" style="font-size:13.5px">'+pts.length+' on file</span></div><div class="card-b"><p style="font-size:14.5px">'+(todoPts?"<b>"+todoPts+" of "+pts.length+"</b> need something before their next visit: an insurance check, a prior auth or a signature.":"Every patient is ready to bill.")+'</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm soft" href="#billing/patients">Open patients</a><a class="btn sm" href="#billing/agents">'+I.spark+'Billing agents</a></div></div></section></div>';
+  return '<div class="stack">'+billingTabs("")+head+hero+facts+duo+body+'<section><div class="page-head" style="margin-bottom:12px"><div><h2 style="font-size:20px">More ways Phoenix can help</h2><p>Everything beyond billing, in the same place. Tap one and Maria will get back to you.</p></div></div><div class="services">'+services.map(([n,ic,d])=>'<div class="service"><span class="ic">'+ic+'</span><h4>'+n+'</h4><p>'+d+'</p><button class="btn sm soft" data-action="service" data-s="'+esc(n)+'">Ask about this</button></div>').join("")+'</div></section></div>';
 }
 function fact(n,l,hint){return '<div class="fact"><span class="n num">'+n+'</span><span class="l">'+l+'</span>'+(hint?'<span class="hint">'+hint+'</span>':'')+'</div>';}
 function insuranceDemand(m){const rs=inbound();const ins=rs.filter(r=>r.coverage&&r.coverage!=="Self-pay").length;return rs.length?"Of the "+rs.length+" patients colleagues have sent you, "+ins+" have insurance.":"Most patients referred through the hub carry Aetna, BCBS of Arizona, UnitedHealthcare or Medicare.";}
@@ -757,7 +1705,7 @@ function simReply(t,fromId,text){
   setTimeout(()=>{ui.typing[t.id]=false;postMessage(t,fromId,text||REPLIES[Math.floor(Math.random()*REPLIES.length)]);
     const viewing=route()==="messages"&&ui.thread===t.id;
     if(viewing){t.read[S.me]=Date.now();} else if(t.members.includes(S.me)) toast('<b>'+esc(short(doc(fromId)))+'</b> replied to you');
-    save();render();},3300);
+    save();bgRender();},3300);
 }
 function sendMessage(t,text){
   postMessage(t,S.me,text);save();render();
@@ -772,7 +1720,7 @@ function createReferral(fd){
   addActivity("<b>"+esc(short(sender))+"</b> sent a patient to <b>"+esc(short(to))+"</b>");
   save();closeModal();toast("Sent! <b>"+esc(short(to))+"</b> has your referral for "+esc(r.patient));
   ui.refTab="outbound";ui.refFilter="all";if(route()!=="referrals")location.hash="#referrals";else render();
-  if(S.sim) setTimeout(()=>{if(r.status!=="pending")return;setStatus(r,"accepted",r.to);postMessage(t,r.to,"Thanks for sending "+r.patient+" our way! We’ll call them today to get them booked.",{tag:"Referral "+r.id});addActivity("<b>"+esc(short(to))+"</b> accepted a patient from <b>"+esc(short(sender))+"</b>");save();if(S.me===sender.id)toast("<b>"+esc(short(to))+"</b> accepted "+esc(r.patient));render();},7000);
+  if(S.sim) setTimeout(()=>{if(r.status!=="pending")return;setStatus(r,"accepted",r.to);postMessage(t,r.to,"Thanks for sending "+r.patient+" our way! We’ll call them today to get them booked.",{tag:"Referral "+r.id});addActivity("<b>"+esc(short(to))+"</b> accepted a patient from <b>"+esc(short(sender))+"</b>");save();if(S.me===sender.id)toast("<b>"+esc(short(to))+"</b> accepted "+esc(r.patient));bgRender();},7000);
 }
 function setStatus(r,s,by){r.status=s;(r.history=r.history||[]).push({status:s,ts:Date.now(),by});}
 function refAction(kind,id,extra){
@@ -801,12 +1749,33 @@ document.addEventListener("click",e=>{
   const el=e.target.closest("[data-action]");
   if(ui.pop&&!e.target.closest(".pop")&&!(el&&el.dataset.action==="toggle-persona")){ui.pop=null;renderChrome();}
   if(!el)return;const a=el.dataset.action,id=el.dataset.id;
+  if(el.closest("#botPanel")&&innerWidth<=560&&!/^bot-(ask|maria|close)$/.test(a)&&a!=="reset")setTimeout(()=>toggleBot(false),0);
+  if(a==="bot-close")return toggleBot(false);
+  if(a==="bot-ask")return botAsk(el.dataset.q);
+  if(a==="bot-go"){location.hash=el.dataset.h;return;}
+  if(a==="bot-maria"){const q=el.dataset.q,t=threadWith("phx",true);postMessage(t,S.me,q,{tag:"From Ask Phoenix"});save();BOT.log.push({html:"<p>Sent to Maria. She usually replies within the hour, and her answer will be in Messages.</p>",btns:[{l:"Open Messages",a:"msg-doc",id:"phx"}]});renderBot();if(S.sim)simReply(t,"phx","Good question! Let me look into that and get back to you today.");return;}
+  if(a==="new-patient"){location.hash="#billing/patient/new";return;}
+  if(a==="pt-filter"){ui.pf=el.dataset.f;return render();}
+  if(a==="elig-check")return startElig(id);
+  if(a==="elig-all"){const ps=patientsOf().filter(p=>p.ins1.payer&&p.ins1.payer!=="Self-pay"&&eligStale(p));ps.forEach(p=>ui.checking[p.id]=true);toast("Checking insurance for "+ps.length+" patient"+(ps.length>1?"s":"")+"…");render();setTimeout(()=>{ps.forEach(p=>{runElig(p,me());delete ui.checking[p.id];});save();render();const act=ps.filter(p=>p.elig.status==="Active").length;toast("<b>"+act+" of "+ps.length+"</b> active. "+(ps.length-act?"The rest need a look.":"All set."));agentNote("Checked insurance for "+ps.length+" patients: "+act+" active.");},1600);return;}
+  if(a==="pt-del"){if(!el.dataset.armed){el.dataset.armed="1";el.textContent="Click again to remove";setTimeout(()=>{if(el.isConnected){delete el.dataset.armed;el.textContent="Remove patient";}},3000);return;}const ps=patientsOf(),i=ps.findIndex(p=>p.id===id);if(i>=0)ps.splice(i,1);save();toast("Patient removed");location.hash="#billing/patients";return;}
+  if(a==="doc-del"){const arr=docsOf(el.dataset.owner),i=arr.findIndex(x=>x.id===el.dataset.doc);if(i>=0)arr.splice(i,1);save();return render();}
+  if(a==="list-add")return openListModal(el.dataset.list,-1);
+  if(a==="list-edit")return openListModal(el.dataset.list,Number(el.dataset.i));
+  if(a==="list-del"){if(!el.dataset.armed){el.dataset.armed="1";el.textContent="Click again to remove";return;}const arr=practiceOf()[el.dataset.list]||[];arr.splice(Number(el.dataset.i),1);save();closeModal();toast("Removed");return render();}
+  if(a==="ch-test"){const c=practiceOf().clearinghouse=practiceOf().clearinghouse||{};ui.testing=true;render();setTimeout(()=>{ui.testing=false;c.lastTest=Date.now();c.lastOk=!!(c.name&&c.submitterId&&c.tx837);save();render();toast(c.lastOk?"Connected to <b>"+esc(c.name)+"</b>. Test file accepted (999).":"Couldn’t connect. Choose a clearinghouse, add a submitter ID and turn on 837P claims.");},1300);return;}
+  if(a==="agent-denials")return startDenialRun();
+  if(a==="agent-claim-for"){ui.agP=id;location.hash="#billing/agents";return;}
+  if(a==="agent-review"){const r=agOf().runs.find(x=>x.id===id);if(r)openAppeal(r);return;}
+  if(a==="superbill"){const r=agOf().runs.find(x=>x.id===id);if(r)openSuperbill(r);return;}
+  if(a==="print"){try{window.print();}catch(_){toast("Printing isn’t available here. Use your browser’s print menu.");}return;}
+  if(a==="agent-send"){const r=agOf().runs.find(x=>x.id===id),ag=agOf();if(!r||r.sent)return;const p=findPatient(r.pid),cno="CLM-"+(++ag.seq);r.sent=cno;const c={id:cno,patient:r.patient,payer:p?p.ins1.payer:"",charge:r.visit.charge,codes:r.visit.cpt.map(x=>x+((r.visit.mods||{})[x]?"-"+r.visit.mods[x].join("-"):"")).join(", ")+" · "+r.visit.icd.join(", "),status:"Accepted by clearinghouse (999)",ts:Date.now()};ag.claims.unshift(c);save();toast("Claim <b>"+cno+"</b> sent through "+esc(practiceOf().clearinghouse.name||"your clearinghouse"));render();setTimeout(()=>{c.status="Accepted by payer (277CA)";save();if(route()==="billing")bgRender();agentNote(cno+" for "+r.patient+" was accepted by "+payerName(c.payer)+".");},4000);return;}
   if(a==="scrim"){if(e.target===el)closeModal();return;}
   if(a==="close-modal")return closeModal();
   if(a==="toggle-persona"){ui.pop=ui.pop==="persona"?null:"persona";return renderChrome();}
-  if(a==="switch-me"){S.me=id;ui.pop=null;ui.thread=null;ui.refTab="inbound";ui.refFilter="all";save();toast("You’re now seeing the hub as <b>"+esc(full(doc(id)))+"</b>");return render();}
+  if(a==="switch-me"){S.me=id;ui.pop=null;ui.pq="";ui.pf="all";ui.agP=null;BOT.log=[];ui.thread=null;ui.refTab="inbound";ui.refFilter="all";save();toast("You’re now seeing the hub as <b>"+esc(full(doc(id)))+"</b>");return render();}
   if(a==="toggle-sim"){S.sim=!S.sim;save();return renderChrome();}
-  if(a==="reset"){S=seed();ui.thread=null;ui.pop=null;save();toast("Demo restored");location.hash="#home";return render();}
+  if(a==="reset"){S=seed();BOT.log=[];AG.running=null;ui.thread=null;ui.pop=null;save();toast("Demo restored");location.hash="#home";return render();}
   if(a==="join"){ui.pop=null;renderChrome();return openJoin();}
   if(a==="new-ref")return openReferral("");
   if(a==="new-msg")return openNewMessage("");
@@ -828,6 +1797,13 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("submit",e=>{
   const f=e.target.closest("form[data-form]");if(!f)return;e.preventDefault();const fd=new FormData(f),k=f.dataset.form;
+  if(k==="auto")return;
+  if(k==="bot"){const inp=f.elements.q,v=inp.value;inp.value="";botAsk(v);return;}
+  if(k==="newpt"){const p=blankPatient();PT.slice(0,2).forEach(sec=>{p[sec.id]=readForm(sec.fields,f,sec.id);});if(p.ins1.payer==="Self-pay")p.elig={status:""};else{p.consent={aob:false,sof:false};}patientsOf().unshift(p);save();toast("<b>"+esc(ptName(p))+"</b> added");location.hash="#billing/patient/"+p.id;return;}
+  if(k==="list"){const key=f.dataset.list,i=Number(f.dataset.i),L=LISTS[key],pr=practiceOf(),o=readForm(L.fields,f);pr[key]=pr[key]||[];if(i>=0)Object.assign(pr[key][i],o);else pr[key].push(o);save();closeModal();toast("Saved");render();return;}
+  if(k==="doc"){const files=[...(f.elements.files.files||[])];if(!files.length)return;const arr=docsOf(f.dataset.owner);files.forEach(fl=>arr.push({id:"doc"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),cat:fd.get("cat"),name:fl.name,size:fl.size,type:fl.type,ts:Date.now()}));save();toast(files.length+" file"+(files.length>1?"s":"")+" added");render();return;}
+  if(k==="agent-claim"){const v={dos:fd.get("dos"),charge:Number(fd.get("charge"))||0,cpt:splitCodes(fd.get("cpt")),icd:splitCodes(fd.get("icd"))};ui.agP=fd.get("pid");startClaimRun(fd.get("pid"),v);return;}
+  if(k==="appeal"){const r=agOf().runs.find(x=>x.id===f.dataset.id);if(!r)return;const ans=fd.get("answer").trim(),letter=fd.get("letter").replace(/\{\{answer\}\}/g,ans);r.approved=true;r.letter=letter;S.fixed[r.issueId]=true;const t=threadWith("phx",true);postMessage(t,S.me,"Approved the appeal for "+r.claimNo+" ("+payerName(r.payer)+"). Detail added: "+ans,{tag:"Appeal approved"});save();closeModal();toast("Approved. <b>Maria</b> will send the appeal today.");render();agentNote("You approved the appeal for "+r.claimNo+". Maria is sending it.");if(S.sim)simReply(t,"phx","Got it, thank you! Sending the appeal now. I’ll let you know as soon as "+payerName(r.payer)+" responds.");return;}
   if(k==="send"){const txt=(fd.get("text")||"").trim(),t=S.threads.find(x=>x.id===ui.thread);if(txt&&t)sendMessage(t,txt);return;}
   if(k==="newmsg"){const t=threadWith(fd.get("to"),true);closeModal();ui.thread=t.id;if(route()!=="messages")location.hash="#messages";sendMessage(t,fd.get("text").trim());return;}
   if(k==="referral")return createReferral(fd);
@@ -837,24 +1813,28 @@ document.addEventListener("submit",e=>{
   if(k==="fix"){const id=f.dataset.id,x=billing(me()).issues.find(i=>i.id===id);S.fixed[id]=true;const t=threadWith("phx",true);postMessage(t,S.me,"Here’s what you need for "+x.patient+"’s "+x.payer+" claim: "+fd.get("answer").trim(),{tag:"Claim fix"});save();closeModal();toast("Thanks! <b>Maria</b> will resubmit it today.");render();if(S.sim)simReply(t,"phx","Perfect, that’s all I needed. Resubmitting now, and I’ll let you know when "+x.payer+" pays.");}
 });
 document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"){if($("#modalRoot").innerHTML)closeModal();else if(ui.pop){ui.pop=null;renderChrome();}}
+  if(e.key==="Escape"){if($("#modalRoot").innerHTML)closeModal();else if(ui.pop){ui.pop=null;renderChrome();}else if(BOT.open)toggleBot(false);}
   if(e.key==="Enter"&&!e.shiftKey&&e.target.id==="composer"){e.preventDefault();e.target.form.requestSubmit();}
 });
 document.addEventListener("input",e=>{
   const id=e.target.id;
-  if(id==="dirQ"||id==="tq"){if(id==="dirQ")ui.q=e.target.value;else ui.tq=e.target.value;const pos=e.target.selectionStart;render();const n=document.getElementById(id);if(n){n.focus();try{n.setSelectionRange(pos,pos);}catch(_){}}}
+  if(id==="estAmt"){ui.est=e.target.value;const p=findPatient(hashParts()[2]),o=$("#estOut");if(p&&o)o.innerHTML=estOutHtml(p);return;}
+  if(id==="dirQ"||id==="tq"||id==="pq"){if(id==="dirQ")ui.q=e.target.value;else if(id==="pq")ui.pq=e.target.value;else ui.tq=e.target.value;const pos=e.target.selectionStart;render();const n=document.getElementById(id);if(n){n.focus();try{n.setSelectionRange(pos,pos);}catch(_){}}}
 });
 document.addEventListener("change",e=>{
+  const af=e.target.closest&&e.target.closest("form[data-autosave]");if(af&&e.target.name){autosave(af,e.target);return;}
   const id=e.target.id;
+  if(id==="agP"){ui.agP=e.target.value;if(!AG.running)render();return;}
   if(id==="dirSpec"){ui.spec=e.target.value;render();}
   if(id==="dirCity"){ui.city=e.target.value;render();}
   if(id==="dirPay"){ui.pay=e.target.value;render();}
   if(id==="dirOpen"){ui.openOnly=e.target.checked;render();}
   if(id==="rTo"||id==="rCov")updateCashNote();
 });
-window.addEventListener("hashchange",()=>{closeModal();ui.pop=null;render();});
+window.addEventListener("hashchange",()=>{closeModal();ui.pop=null;render();window.scrollTo(0,0);});
 window.addEventListener("storage",e=>{if(e.key===KEY){const n=load();if(n){S=n;render();}}});
-setInterval(()=>{if(!$("#modalRoot").innerHTML&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))render();},60000);
+setInterval(()=>{if(!$("#modalRoot").innerHTML&&!AG.running&&!document.querySelector("form[data-autosave],form[data-form=newpt],form[data-form=agent-claim]")&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))render();},60000);
+initBot();
 render();
 })();
 </script>
