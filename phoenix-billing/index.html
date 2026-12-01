@@ -509,7 +509,7 @@ td.wrap{white-space:normal;min-width:200px}
   .rail{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));z-index:50;gap:0}
   .wordmark,.specialist{display:none}
   .nav{flex-direction:row;flex:1;justify-content:space-around}
-  .nav a{flex-direction:column;gap:2px;font-size:11.5px;padding:6px 6px;border-radius:10px}
+  .nav a{flex-direction:column;gap:2px;font-size:11px;padding:6px 4px;border-radius:10px;min-width:0}
   .nav a[aria-current="page"]::before{left:30%;right:30%;top:auto;bottom:-6px;width:auto;height:3px;border-radius:3px 3px 0 0}
   .nav .count{position:absolute;top:0;right:4px;margin:0;font-size:10.5px;line-height:16px;min-width:16px;padding:0 4px}
   .top{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -1488,10 +1488,11 @@ function initBot(){
 /* ---------- Chrome ---------- */
 function renderChrome(){
   const r=route(), u=unreadThreads().length, p=inbound().filter(x=>x.status==="pending").length, b=openIssues(billing(me())).length;
-  const items=[["home","Home",I.home,0],["billing","Billing",I.bill,b],["referrals","Referrals",I.ref,p],["messages","Messages",I.msg,u],["network","Network",I.people,0]];
-  $("#nav").innerHTML=items.map(([k,l,ic,c])=>'<a href="#'+k+'"'+(r===k?' aria-current="page"':'')+'>'+ic+'<span>'+l+'</span>'+(c?'<span class="count">'+c+'</span>':'')+'</a>').join("");
+  const onAgents=r==="billing"&&hashParts()[1]==="agents";
+  const items=[["home","Home",I.home,0],["billing","Billing",I.bill,b],["billing/agents","Agents",I.spark,0],["referrals","Referrals",I.ref,p],["messages","Messages",I.msg,u],["network","Network",I.people,0]];
+  $("#nav").innerHTML=items.map(([k,l,ic,c])=>{const cur=k==="billing/agents"?onAgents:k==="billing"?(r==="billing"&&!onAgents):r===k;return '<a href="#'+k+'"'+(cur?' aria-current="page"':'')+'>'+ic+'<span>'+l+'</span>'+(c?'<span class="count">'+c+'</span>':'')+(k==="billing/agents"&&AG.running?'<span class="count">…</span>':'')+'</a>';}).join("");
   const m=me(), tm=team();
-  $("#crumb").innerHTML=esc(m.clinic)+' · <strong>'+{home:"Home",billing:"Billing",referrals:"Referrals",messages:"Messages",network:"Network"}[r]+'</strong>';
+  $("#crumb").innerHTML=esc(m.clinic)+' · <strong>'+(onAgents?"Billing agents":{home:"Home",billing:"Billing",referrals:"Referrals",messages:"Messages",network:"Network"}[r])+'</strong>';
   $("#specialist").innerHTML='<div class="who">'+av(tm,"sm")+'<div><small>Your billing specialist</small><b>'+esc(full(tm))+'</b><span class="online">Online now</span></div></div><button type="button" data-action="msg-doc" data-id="phx">Message Maria</button>';
   $("#demoNote").innerHTML='<b>Demo.</b> All names, NPIs, addresses, patients and dollar amounts are placeholders. No real patient information. Use the menu at the top right to see the hub as any doctor.';
   $("#persona").innerHTML='<button class="persona-btn" type="button" data-action="toggle-persona" aria-haspopup="true" aria-expanded="'+(ui.pop==="persona")+'">'+av(m,"sm")+'<span class="who"><b>'+esc(full(m))+'</b><span>'+esc(m.specialty)+'</span></span>'+I.chev+'</button>'+(ui.pop==="persona"?personaPop():"");
@@ -1532,7 +1533,7 @@ function viewHome(){
   const newest=members().filter(d=>d.id!==S.me).sort((a,b)=>b.joined-a.joined).slice(0,3);
   const sent=outbound(), seen=sent.filter(r=>r.status==="completed").length;
   return '<div class="stack">'+
-  '<section class="welcome"><div><span class="caps">'+new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})+'</span><h1>'+greet+', '+esc(firstName)+'.</h1><p>'+summary+'</p></div><div class="actions"><button class="btn lime" data-action="new-ref">'+I.ref+'Send a patient</button><button class="btn" data-action="new-msg">'+I.msg+'Message a colleague</button></div></section>'+
+  '<section class="welcome"><div><span class="caps">'+new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})+'</span><h1>'+greet+', '+esc(firstName)+'.</h1><p>'+summary+'</p></div><div class="actions"><button class="btn lime" data-action="new-ref">'+I.ref+'Send a patient</button><button class="btn" data-action="new-msg">'+I.msg+'Message a colleague</button><a class="btn" href="#billing/agents">'+I.spark+'Billing agents</a></div></section>'+
   '<div class="cols"><section class="card"><div class="card-h"><h3>Waiting on you</h3></div><div class="card-b">'+todos+'</div></section>'+
   '<div class="stack"><a class="card" href="#billing" style="text-decoration:none;color:inherit"><div class="card-h"><h3>'+(b.cash?"Patient payments":"Money in")+' this month</h3><span class="btn sm ghost">See billing</span></div><div class="card-b money"><div><div class="big num">'+usd(b.cur)+'</div><div class="delta'+(delta<0?" down":"")+'">'+(delta>=0?"▲ ":"▼ ")+usd(Math.abs(delta))+' compared with this point last month</div></div>'+bars(b.months)+'</div></a>'+
   '<section class="card"><div class="card-h"><h3>Your referral circle</h3></div><div class="card-b"><p class="muted" style="font-size:14.5px">'+(sent.length?"You’ve sent <b style='color:var(--ink)'>"+sent.length+" patients</b> to colleagues on the hub, and <b style='color:var(--ink)'>"+seen+"</b> have been seen so far.":"You haven’t sent anyone a patient yet. The colleagues below are a good place to start.")+' You’ve received <b style="color:var(--ink)">'+inbound().length+'</b>.</p></div></section></div></div>'+
