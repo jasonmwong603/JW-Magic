@@ -7,6 +7,13 @@ window.JW_INSTAGRAM = {
   "handle": "jwmagic_",
   "posts": [
     {
+      "url": "https://www.instagram.com/reel/DgagdCMJLkV/",
+      "image": "assets/img/instagram/DgagdCMJLkV.jpg",
+      "type": "video",
+      "caption": "Come curious, leave confused.",
+      "date": "2026-12-01"
+    },
+    {
       "url": "https://www.instagram.com/reel/DgTCj-uBxvH/",
       "image": "assets/img/instagram/DgTCj-uBxvH.jpg",
       "type": "video",
@@ -40,13 +47,6 @@ window.JW_INSTAGRAM = {
       "type": "photo",
       "caption": "Come curious. Leave confused. 🃏",
       "date": "2026-11-09"
-    },
-    {
-      "url": "https://www.instagram.com/reel/DfboF51OnYX/",
-      "image": "assets/img/instagram/DfboF51OnYX.jpg",
-      "type": "video",
-      "caption": "From classrooms to boardrooms",
-      "date": "2026-11-07"
     }
   ]
 };
