@@ -7,6 +7,13 @@ window.JW_INSTAGRAM = {
   "handle": "jwmagic_",
   "posts": [
     {
+      "url": "https://www.instagram.com/p/DgeYnPAjScp/",
+      "image": "assets/img/instagram/DgeYnPAjScp.jpg",
+      "type": "carousel",
+      "caption": "Mid-sentence, mid-trick, mid-chaos. 🎤",
+      "date": "2026-12-03"
+    },
+    {
       "url": "https://www.instagram.com/reel/DgagdCMJLkV/",
       "image": "assets/img/instagram/DgagdCMJLkV.jpg",
       "type": "video",
@@ -40,13 +47,6 @@ window.JW_INSTAGRAM = {
       "type": "carousel",
       "caption": "Fractured playing cards. Created by Jason Wong, a professional magician and cardistry artist, these cards are simple but beautiful. Accor…",
       "date": "2026-11-19"
-    },
-    {
-      "url": "https://www.instagram.com/p/DficgdjEdrp/",
-      "image": "assets/img/instagram/DficgdjEdrp.jpg",
-      "type": "photo",
-      "caption": "Come curious. Leave confused. 🃏",
-      "date": "2026-11-09"
     }
   ]
 };
