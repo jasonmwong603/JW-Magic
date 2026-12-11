@@ -7,6 +7,20 @@ window.JW_INSTAGRAM = {
   "handle": "jwmagic_",
   "posts": [
     {
+      "url": "https://www.instagram.com/reel/Dgy-cP1PRfu/",
+      "image": "assets/img/instagram/Dgy-cP1PRfu.jpg",
+      "type": "video",
+      "caption": "POV: You are the magician",
+      "date": "2026-12-11"
+    },
+    {
+      "url": "https://www.instagram.com/reel/Dgxs-T6so2i/",
+      "image": "assets/img/instagram/Dgxs-T6so2i.jpg",
+      "type": "video",
+      "caption": "Genuinely, you missed out if you didn’t come.",
+      "date": "2026-12-10"
+    },
+    {
       "url": "https://www.instagram.com/p/DgeYnPAjScp/",
       "image": "assets/img/instagram/DgeYnPAjScp.jpg",
       "type": "carousel",
@@ -33,20 +47,6 @@ window.JW_INSTAGRAM = {
       "type": "video",
       "caption": "Thank you @yegremaxelite for having me at their Christmas party event. It was truly a blast and my absolute pleasure to be part of your c…",
       "date": "2026-11-23"
-    },
-    {
-      "url": "https://www.instagram.com/reel/DgD2FLJsdTd/",
-      "image": "assets/img/instagram/DgD2FLJsdTd.jpg",
-      "type": "video",
-      "caption": "TICKET LINK IN BIO",
-      "date": "2026-11-22"
-    },
-    {
-      "url": "https://www.instagram.com/p/Df8FbtpAZB4/",
-      "image": "assets/img/instagram/Df8FbtpAZB4.jpg",
-      "type": "carousel",
-      "caption": "Fractured playing cards. Created by Jason Wong, a professional magician and cardistry artist, these cards are simple but beautiful. Accor…",
-      "date": "2026-11-19"
     }
   ]
 };
