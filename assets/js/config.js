@@ -99,6 +99,11 @@ window.JW_CONFIG = {
    * Square handles card payment, shipping address, shipping fee and receipts.
    * Products with `bundles` get one link per bundle (paste each in that bundle's `checkout`).
    * Left empty, the button becomes "Order by email".
+   *
+   * IMPORTANT: make links in the Square app or Dashboard, not through the
+   * Square API/connector. API-made links are single use: after one sale
+   * they only show "Your payment is confirmed" (that happened in Dec 2026).
+   * Dashboard links can be paid many times.
    */
   products: [
     {
@@ -110,10 +115,10 @@ window.JW_CONFIG = {
       image: "assets/img/shop/fractured-deck.jpg",
       alt: "A Fractured deck in its red, grey and black tuck box, surrounded by the line-art cards",
       bundles: [
-        { label: "1 deck", price: 20, checkout: "https://square.link/u/5lG8MhJO" },
-        { label: "3 decks", price: 50, checkout: "https://square.link/u/QjzupLI2" },
-        { label: "Half brick (6)", price: 90, checkout: "https://square.link/u/XGX6BuRZ" },
-        { label: "Brick (12)", price: 160, checkout: "https://square.link/u/pusUzHMw" }
+        { label: "1 deck", price: 20, checkout: "" },
+        { label: "3 decks", price: 50, checkout: "" },
+        { label: "Half brick (6)", price: 90, checkout: "" },
+        { label: "Brick (12)", price: 160, checkout: "" }
       ]
     }
   ]
