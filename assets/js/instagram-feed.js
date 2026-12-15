@@ -7,6 +7,13 @@ window.JW_INSTAGRAM = {
   "handle": "jwmagic_",
   "posts": [
     {
+      "url": "https://www.instagram.com/p/Dg7w8TZF-C2/",
+      "image": "assets/img/instagram/Dg7w8TZF-C2.jpg",
+      "type": "photo",
+      "caption": "Now booking 2027 📅",
+      "date": "2026-12-14"
+    },
+    {
       "url": "https://www.instagram.com/reel/Dgy-cP1PRfu/",
       "image": "assets/img/instagram/Dgy-cP1PRfu.jpg",
       "type": "video",
@@ -40,13 +47,6 @@ window.JW_INSTAGRAM = {
       "type": "video",
       "caption": "What an unforgettable night showcasing local Asian talent at a fundraiser hosted by my dear friend, @NathanIpYEG! ✨",
       "date": "2026-11-28"
-    },
-    {
-      "url": "https://www.instagram.com/reel/DgF3nUrxPLS/",
-      "image": "assets/img/instagram/DgF3nUrxPLS.jpg",
-      "type": "video",
-      "caption": "Thank you @yegremaxelite for having me at their Christmas party event. It was truly a blast and my absolute pleasure to be part of your c…",
-      "date": "2026-11-23"
     }
   ]
 };
