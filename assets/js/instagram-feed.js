@@ -7,6 +7,13 @@ window.JW_INSTAGRAM = {
   "handle": "jwmagic_",
   "posts": [
     {
+      "url": "https://www.instagram.com/reel/Dg_6eGAhnwp/",
+      "image": "assets/img/instagram/Dg_6eGAhnwp.jpg",
+      "type": "video",
+      "caption": "If you missed my show in November, I have another one coming in 2027, so be sure to stay tuned!",
+      "date": "2026-12-16"
+    },
+    {
       "url": "https://www.instagram.com/p/Dg7w8TZF-C2/",
       "image": "assets/img/instagram/Dg7w8TZF-C2.jpg",
       "type": "photo",
@@ -40,13 +47,6 @@ window.JW_INSTAGRAM = {
       "type": "video",
       "caption": "Come curious, leave confused.",
       "date": "2026-12-01"
-    },
-    {
-      "url": "https://www.instagram.com/reel/DgTCj-uBxvH/",
-      "image": "assets/img/instagram/DgTCj-uBxvH.jpg",
-      "type": "video",
-      "caption": "What an unforgettable night showcasing local Asian talent at a fundraiser hosted by my dear friend, @NathanIpYEG! ✨",
-      "date": "2026-11-28"
     }
   ]
 };
