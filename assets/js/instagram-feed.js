@@ -7,6 +7,13 @@ window.JW_INSTAGRAM = {
   "handle": "jwmagic_",
   "posts": [
     {
+      "url": "https://www.instagram.com/p/DhByWtInSNK/",
+      "image": "assets/img/instagram/DhByWtInSNK.jpg",
+      "type": "carousel",
+      "caption": "It’s crazy how far I’ve gone with magic. A deck of cards, a pair of hands, and a good story, have brought me in front of thousands of peo…",
+      "date": "2026-12-16"
+    },
+    {
       "url": "https://www.instagram.com/reel/Dg_6eGAhnwp/",
       "image": "assets/img/instagram/Dg_6eGAhnwp.jpg",
       "type": "video",
@@ -40,13 +47,6 @@ window.JW_INSTAGRAM = {
       "type": "carousel",
       "caption": "Mid-sentence, mid-trick, mid-chaos. 🎤",
       "date": "2026-12-03"
-    },
-    {
-      "url": "https://www.instagram.com/reel/DgagdCMJLkV/",
-      "image": "assets/img/instagram/DgagdCMJLkV.jpg",
-      "type": "video",
-      "caption": "Come curious, leave confused.",
-      "date": "2026-12-01"
     }
   ]
 };
