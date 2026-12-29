@@ -7,6 +7,13 @@ window.JW_INSTAGRAM = {
   "handle": "jwmagic_",
   "posts": [
     {
+      "url": "https://www.instagram.com/reel/DhhCGkZMy6l/",
+      "image": "assets/img/instagram/DhhCGkZMy6l.jpg",
+      "type": "video",
+      "caption": "Azucar offers ALL-YOU-CAN-EAT tacos $24.99",
+      "date": "2026-12-29"
+    },
+    {
       "url": "https://www.instagram.com/p/DhByWtInSNK/",
       "image": "assets/img/instagram/DhByWtInSNK.jpg",
       "type": "carousel",
@@ -40,13 +47,6 @@ window.JW_INSTAGRAM = {
       "type": "video",
       "caption": "Genuinely, you missed out if you didn’t come.",
       "date": "2026-12-10"
-    },
-    {
-      "url": "https://www.instagram.com/p/DgeYnPAjScp/",
-      "image": "assets/img/instagram/DgeYnPAjScp.jpg",
-      "type": "carousel",
-      "caption": "Mid-sentence, mid-trick, mid-chaos. 🎤",
-      "date": "2026-12-03"
     }
   ]
 };
