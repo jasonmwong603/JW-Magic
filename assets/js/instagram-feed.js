@@ -7,6 +7,13 @@ window.JW_INSTAGRAM = {
   "handle": "jwmagic_",
   "posts": [
     {
+      "url": "https://www.instagram.com/p/DhqfzniNiLx/",
+      "image": "assets/img/instagram/DhqfzniNiLx.jpg",
+      "type": "photo",
+      "caption": "Come curious. Leave confused. ✨",
+      "date": "2027-01-01"
+    },
+    {
       "url": "https://www.instagram.com/reel/DhhCGkZMy6l/",
       "image": "assets/img/instagram/DhhCGkZMy6l.jpg",
       "type": "video",
@@ -40,13 +47,6 @@ window.JW_INSTAGRAM = {
       "type": "video",
       "caption": "POV: You are the magician",
       "date": "2026-12-11"
-    },
-    {
-      "url": "https://www.instagram.com/reel/Dgxs-T6so2i/",
-      "image": "assets/img/instagram/Dgxs-T6so2i.jpg",
-      "type": "video",
-      "caption": "Genuinely, you missed out if you didn’t come.",
-      "date": "2026-12-10"
     }
   ]
 };
