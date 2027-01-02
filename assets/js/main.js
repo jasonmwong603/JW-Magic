@@ -513,13 +513,15 @@
       if (p.bundles) opts = '<div class="opts" role="radiogroup" aria-label="Quantity">' + p.bundles.map(function (b, j) {
         return '<label class="chip"><input type="radio" name="bundle-' + p.id + '" value="' + j + '"' + (j === 0 ? " checked" : "") + "><span>" + b.label + "</span></label>";
       }).join("") + "</div>";
+      var shipText = function (b) { return b.shipping === undefined ? "" : b.shipping ? "+ $" + b.shipping + " shipping" : "Free shipping"; };
+      var ship = p.bundles && p.bundles[0].shipping !== undefined ? '<p class="ship-line" data-ship>' + shipText(p.bundles[0]) + "</p>" : "";
       var hasCheckout = p.bundles ? p.bundles.some(function (b) { return b.checkout; }) : !!p.checkout;
       var art = p.image ? '<img src="' + p.image + '" alt="' + (p.alt || p.name) + '" loading="lazy">' : (ART[p.art] || ART.deck).replace("<svg ", '<svg aria-hidden="true" focusable="false" ');
       return '<article class="product reveal d' + (i % 3) + '" data-id="' + p.id + '">' +
         '<div class="product-art">' + art + (p.tag ? '<span class="tag">' + p.tag + "</span>" : "") + "</div>" +
         '<div class="product-body">' +
           '<div class="product-top"><h3>' + p.name + '</h3><span class="price">$<span data-price>' + p.price + '</span> <span class="currency">CAD</span></span></div>' +
-          "<p>" + p.blurb + "</p>" + opts +
+          "<p>" + p.blurb + "</p>" + opts + ship +
           '<button class="btn btn-block" type="button" data-buy="' + p.id + '">' +
             (hasCheckout ? "Buy now" : "Order by email") + ' <span class="arrow">→</span></button>' +
         "</div></article>";
@@ -537,6 +539,8 @@
       var card = e.target.closest(".product");
       var p = C.products.filter(function (x) { return x.id === card.getAttribute("data-id"); })[0];
       card.querySelector("[data-price]").textContent = p.bundles[e.target.value].price;
+      var b = p.bundles[e.target.value], shipEl = card.querySelector("[data-ship]");
+      if (shipEl) shipEl.textContent = b.shipping ? "+ $" + b.shipping + " shipping" : "Free shipping";
     });
 
     shop.addEventListener("click", function (e) {

@@ -98,6 +98,8 @@ window.JW_CONFIG = {
    * (Square app → Online → Payment links → Create) and paste it in `checkout`.
    * Square handles card payment, shipping address, shipping fee and receipts.
    * Products with `bundles` get one link per bundle (paste each in that bundle's `checkout`).
+   * `shipping` is the flat fee shown under the price (0 shows "Free shipping").
+   * Keep it the same as the fee on that bundle's Square link.
    * Left empty, the button becomes "Order by email".
    *
    * IMPORTANT: make links in the Square app or Dashboard, not through the
@@ -115,10 +117,10 @@ window.JW_CONFIG = {
       image: "assets/img/shop/fractured-deck.jpg",
       alt: "A Fractured deck in its red, grey and black tuck box, surrounded by the line-art cards",
       bundles: [
-        { label: "1 deck", price: 20, checkout: "" },
-        { label: "3 decks", price: 50, checkout: "" },
-        { label: "Half brick (6)", price: 90, checkout: "" },
-        { label: "Brick (12)", price: 160, checkout: "" }
+        { label: "1 deck", price: 20, shipping: 12, checkout: "" },
+        { label: "3 decks", price: 50, shipping: 12, checkout: "" },
+        { label: "Half brick (6)", price: 90, shipping: 15, checkout: "" },
+        { label: "Brick (12)", price: 160, shipping: 0, checkout: "" }
       ]
     }
   ]
