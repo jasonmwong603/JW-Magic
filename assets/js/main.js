@@ -506,6 +506,7 @@
 
   var shop = document.getElementById("shop-grid");
   if (shop && C.products) {
+    var shipText = function (b) { return b.shipping === undefined ? "" : b.shipping ? "+ $" + b.shipping + " shipping in Canada" : "Free shipping in Canada"; };
     shop.innerHTML = C.products.map(function (p, i) {
       var opts = p.options ? '<div class="opts" role="radiogroup" aria-label="Size">' + p.options.map(function (o, j) {
         return '<label class="chip"><input type="radio" name="opt-' + p.id + '" value="' + o + '"' + (j === 2 ? " checked" : "") + "><span>" + o + "</span></label>";
@@ -513,7 +514,6 @@
       if (p.bundles) opts = '<div class="opts" role="radiogroup" aria-label="Quantity">' + p.bundles.map(function (b, j) {
         return '<label class="chip"><input type="radio" name="bundle-' + p.id + '" value="' + j + '"' + (j === 0 ? " checked" : "") + "><span>" + b.label + "</span></label>";
       }).join("") + "</div>";
-      var shipText = function (b) { return b.shipping === undefined ? "" : b.shipping ? "+ $" + b.shipping + " shipping" : "Free shipping"; };
       var ship = p.bundles && p.bundles[0].shipping !== undefined ? '<p class="ship-line" data-ship>' + shipText(p.bundles[0]) + "</p>" : "";
       var hasCheckout = p.bundles ? p.bundles.some(function (b) { return b.checkout; }) : !!p.checkout;
       var art = p.image ? '<img src="' + p.image + '" alt="' + (p.alt || p.name) + '" loading="lazy">' : (ART[p.art] || ART.deck).replace("<svg ", '<svg aria-hidden="true" focusable="false" ');
@@ -540,7 +540,7 @@
       var p = C.products.filter(function (x) { return x.id === card.getAttribute("data-id"); })[0];
       card.querySelector("[data-price]").textContent = p.bundles[e.target.value].price;
       var b = p.bundles[e.target.value], shipEl = card.querySelector("[data-ship]");
-      if (shipEl) shipEl.textContent = b.shipping ? "+ $" + b.shipping + " shipping" : "Free shipping";
+      if (shipEl) shipEl.textContent = shipText(b);
     });
 
     shop.addEventListener("click", function (e) {
