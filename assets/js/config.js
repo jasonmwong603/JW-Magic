@@ -100,7 +100,7 @@ window.JW_CONFIG = {
    * Products with `bundles` get one link per bundle (paste each in that bundle's `checkout`).
    * All four bundles share one reusable Dashboard link (the buyer picks the
    * bundle on Square's page). Shipping comes from Square's shipping rate
-   * profiles (by order total). `shipping` is the fee (Canada and US) shown under the
+   * profiles (by order total). `shipping` (Canada) and `shippingUS` are the fees shown under the
    * price (0 shows "Free shipping"); keep it in step with Square.
    * Left empty, the button becomes "Order by email".
    *
@@ -119,10 +119,10 @@ window.JW_CONFIG = {
       image: "assets/img/shop/fractured-deck.jpg",
       alt: "A Fractured deck in its red, grey and black tuck box, surrounded by the line-art cards",
       bundles: [
-        { label: "1 deck", price: 20, shipping: 12, checkout: "https://square.link/u/ctZcfOQG" },
-        { label: "3 decks", price: 50, shipping: 12, checkout: "https://square.link/u/ctZcfOQG" },
-        { label: "Half brick (6)", price: 90, shipping: 15, checkout: "https://square.link/u/ctZcfOQG" },
-        { label: "Brick (12)", price: 160, shipping: 0, checkout: "https://square.link/u/ctZcfOQG" }
+        { label: "1 deck", price: 20, shipping: 12, shippingUS: 15, checkout: "https://square.link/u/ctZcfOQG" },
+        { label: "3 decks", price: 50, shipping: 12, shippingUS: 15, checkout: "https://square.link/u/ctZcfOQG" },
+        { label: "Half brick (6)", price: 90, shipping: 15, shippingUS: 20, checkout: "https://square.link/u/ctZcfOQG" },
+        { label: "Brick (12)", price: 160, shipping: 0, shippingUS: 20, checkout: "https://square.link/u/ctZcfOQG" }
       ]
     }
   ]
