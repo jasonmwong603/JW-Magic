@@ -84,11 +84,11 @@ window.JW_CONFIG = {
       blurb: "Come curious. Leave confused. Card magic, mind-bending moments, gambling demonstrations and plenty of laughs, up close and a little bit chaotic.",
       venue: "Azucar Taco House",
       address: "13062 50 Street NW, Edmonton, AB T5A 4V9",
-      start: "2026-11-25T19:00",
-      end: "2026-11-25T20:30",
+      start: "2027-01-27T19:00",
+      end: "2027-01-27T20:00",
       doors: "6:30 pm",
-      notes: ["Ages 16+", "Food & drinks from the menu", "Free parking", "Limited seats"],
-      eventbriteId: "2004588059849"
+      notes: ["Ages 16+", "Food & drinks from the menu", "Complimentary parking", "Limited seats"],
+      eventbriteId: "2008262485154"
     }
   ],
 
