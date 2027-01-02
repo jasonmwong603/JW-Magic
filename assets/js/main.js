@@ -506,7 +506,7 @@
 
   var shop = document.getElementById("shop-grid");
   if (shop && C.products) {
-    var shipText = function (b) { return b.shipping === undefined ? "" : b.shipping ? "+ $" + b.shipping + " shipping in Canada" : "Free shipping in Canada"; };
+    var shipText = function (b) { return b.shipping === undefined ? "" : b.shipping ? "+ $" + b.shipping + " shipping" : "Free shipping"; };
     shop.innerHTML = C.products.map(function (p, i) {
       var opts = p.options ? '<div class="opts" role="radiogroup" aria-label="Size">' + p.options.map(function (o, j) {
         return '<label class="chip"><input type="radio" name="opt-' + p.id + '" value="' + o + '"' + (j === 2 ? " checked" : "") + "><span>" + o + "</span></label>";
