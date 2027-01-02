@@ -606,6 +606,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .product-top { display: flex; justify-content: space-between; gap: 14px; align-items: baseline; }
 .product h3 { font-size: 1.45rem; margin: 0 0 8px; }
 .price { font-family: var(--display); font-size: 1.6rem; color: var(--yellow); white-space: nowrap; }
+.ship-line { margin: -4px 0 14px; font-size: .9rem; font-weight: 600; color: var(--muted); }
 .price .currency { font-family: var(--body); font-size: .75rem; font-weight: 700; letter-spacing: .1em; color: var(--muted); }
 .product p { color: var(--muted); font-size: .95rem; }
 .product .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
